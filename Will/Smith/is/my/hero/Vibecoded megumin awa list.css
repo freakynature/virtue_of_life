@@ -1,0 +1,1013 @@
+/* not so vibecoded list design lol */
+@import url("https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap");
+@import "https://valeriolyndon.github.io/MAL-Public-List-Designs/resources/font-awesome-4.7.0/css/font-awesome-force-legacy.min.css";
+
+:root {
+  --bg: #07080d;
+  --panel: #0e101a;
+  --panel-2: #141726;
+  --line: #23273a;
+  --text: #e8ecf8;
+  --muted: #7b829e;
+  --cyan: #00eaff;
+  --blue: #86b8ff;
+  --purple: #d65dff;
+  --yellow: #ffe139;
+  --green: #9be82f;
+  --red: #ff5171;
+  --white: hsl(0, 0%, 75%);
+  --darkgrey: #041016;
+}
+
+a,
+a:link,
+a:visited,
+a:hover,
+a:active {
+  text-decoration: none !important;}
+  
+/* ===== Page and grid backdrop ===== */
+body, body.ownlist {
+  background-color: var(--bg) !important;
+  background-image:
+    linear-gradient(rgba(134,184,255,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(134,184,255,.045) 1px, transparent 1px) !important;
+  background-size: 32px 32px !important;
+  background-attachment: fixed !important;
+  color: var(--text);
+  font-family: Rajdhani, "Segoe UI", sans-serif !important;
+}
+.list-container a { color: var(--text); text-decoration: none; }
+.list-container a:hover { color: var(--cyan); text-decoration: none; }
+.cover-block { display: none !important; }
+
+
+[data-query*="status\":7"] {
+    --smcgc: #353b90;
+    --sc: var(--blue);
+}
+[data-query*="status\":1"] {
+    --smcgc: #b300ff;
+    --sc: var(--cyan);
+}
+[data-query*="status\":2"] {
+    --smcgc: #01db96;
+    --sc: var(--green);
+}
+[data-query*="status\":3"] {
+    --smcgc: #e46b02;
+    --sc: var(--yellow);
+}
+[data-query*="status\":4"] {
+    --smcgc: #de00ae;
+    --sc: var(--red);
+}
+[data-query*="status\":6"] {
+    --smcgc: #4e04ce;
+    --sc: var(--purple);
+}
+
+/* ===== Status tabs (like "Overview / Swap plan") ===== */
+.status-menu-container {
+  background: var(--panel) !important;
+  border-top: 1px solid var(--cyan);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 6px 24px rgba(0,234,255,.07);
+}
+.status-menu-container .status-button::after { display: none !important; }
+.status-menu-container .search-container #search-button:hover { background: linear-gradient(180deg, #0e2231 0%, #111625 65%, #11131f 100%) !important; }
+.status-menu-container .search-container #search-box input {
+  background: var(--panel-2); color: var(--text); border-radius: 0px;
+}
+
+/* ===== Status tabs in their status colours ===== */
+.status-menu-container .status-menu a.status-button { color: var(--sc) !important; opacity: .75; }
+.status-menu-container .status-menu a.status-button:hover { color: var(--sc) !important; opacity: 1; }
+.status-menu-container .status-menu a.status-button.on,
+.status-menu-container .status-menu a.status-button.on:hover {
+  color: var(--darkgrey) !important;
+  border-color: transparent;
+  background: linear-gradient(130deg, var(--sc), color-mix(in srgb,var(--sc) 40%, var(--smcgc))) !important;
+  opacity: 1;
+}
+
+/* ===== Main panel ===== */
+.list-block { background: transparent !important; }
+.list-unit {
+  background: var(--panel) !important;
+  border: 1px solid var(--line);
+  box-shadow: 0 0 30px rgba(183,124,255,.1);
+}
+.list-unit .list-status-title {
+  background: var(--panel) !important;
+  color: var(--text) !important;
+  border-bottom: 1px solid var(--line);
+  text-align: left !important;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-weight: 700;
+}
+
+/* BIG TEXT watching,on hold, completed etc*/
+.list-unit .list-status-title .text { padding-left: 20px; color: var(--text-3) !important}
+/* gradient / next to ^ */
+.list-unit .list-status-title .text::before {
+  content: "";
+  display: inline-block;
+  width: 6px; height: 16px;
+  margin-right: 10px;
+  vertical-align: 0px;
+  transform: skewX(-22deg);
+  background: linear-gradient(130deg,var(--sc),var(--smcgc)) !important;
+}
+.list-unit .list-status-title .stats a { color: var(--muted) !important; }
+
+/* ===== Table ===== */
+.list-table { background: transparent !important; border-collapse: collapse; }
+.list-table .list-table-header .header-title {
+  background: var(--bg) !important;
+  color: var(--muted) !important;
+  border: 1px solid var(--line) !important;
+  font-size: 11px !important;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.list-table .list-table-header .header-title a { color: var(--muted) !important; }
+.list-table .list-table-data { background: var(--panel) !important; }
+.list-table .list-table-data .data {
+  border: 1px solid var(--line) !important;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+}
+.list-table .list-table-data .data.number,
+.list-table .list-table-data .data.score,
+.list-table .list-table-data .data.progress {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+}
+.list-table .list-table-data .data.number { color: var(--muted); }
+.list-table .list-table-data .data.image img {
+  border: 1px solid var(--darkgrey) !important;
+  border-radius: 0;
+}
+.list-table .list-table-data .data.image img:hover { border-color: var(--cyan); }
+
+/* ===== Status colours and diamond markers ===== */
+.list-table .data.status { width: 4px; }
+.list-table .data.status.watching   { background: var(--cyan) !important; }
+.list-table .data.status.completed  { background: var(--green) !important; }
+.list-table .data.status.onhold     { background: var(--yellow) !important; }
+.list-table .data.status.dropped    { background: var(--red) !important; }
+.list-table .data.status.plantowatch{ background: var(--purple) !important; }
+
+.list-table .data.title .link { font-size: 16px; font-weight: 700; }
+.list-table .data.title .link::before {
+  content: "";
+  display: inline-block;
+  width: 7px; height: 7px;
+  margin-right: 10px;
+  vertical-align: 2px;
+  transform: rotate(45deg);
+  background: currentColor;
+  box-shadow: 0 0 8px currentColor;
+}
+.data.status.watching ~ .data.title .link    { color: var(--cyan); }
+.data.status.completed ~ .data.title .link   { color: var(--green); }
+.data.status.onhold ~ .data.title .link      { color: var(--yellow); }
+.data.status.dropped ~ .data.title .link     { color: var(--red); }
+.data.status.plantowatch ~ .data.title .link { color: var(--purple); }
+.list-table .data.title .link:hover { color: var(--white) !important; }
+.list-table .data.title .add-edit-more a,
+.list-table .data.title .content-status { color: var(--muted); }
+.list-table .data .icon-add-episode { color: var(--cyan) !important; }
+.list-table .more-info,
+.list-table .more-info td { background: var(--bg) !important; color: var(--muted); border-color: var(--line) !important; }
+
+/* ===== Totals bar (stat tile) ===== */
+.list-stats {
+  background: var(--panel) !important;
+  border: 1px solid var(--line);
+  color: var(--muted) !important;
+  font: 700 11px "JetBrains Mono", monospace !important;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding-top: 6px;
+}
+
+/* ===== Keyboard focus ===== */
+.list-container a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+/* =========================================================
+   TITLE GRID + HOVER PANEL
+   ========================================================= */
+:root {
+  --cols: 3;            /* change to 5 if you like */
+  --panel-left: 60px;
+  --panel-w: 211px;
+  --panel-top: 62px;
+  --cover-h: 300px;
+  --info-top: calc(var(--panel-top) + var(--cover-h) + 12px);
+  --line-h: 21px;
+}
+.list-container { width: auto !important; }
+.list-block {
+  width: auto !important;
+  margin-left: calc(var(--panel-left) + var(--panel-w) + 30px) !important;
+  margin-right: 20px !important;
+}
+.list-unit, .list-unit .list-status-title, .list-stats { width: 100% !important; box-sizing: border-box; }
+
+.list-table {
+  display: grid !important;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  gap: 6px;
+  width: 100% !important;
+  padding: 8px;
+  box-sizing: border-box;
+}
+.list-table > tbody { display: block; min-width: 0; }
+.list-table > tbody:has(.list-table-header),
+.list-table .list-table-header,
+.list-table .more-info { display: none !important; }
+
+.list-table .list-table-data { display: block; height: 100%; border: 1px solid var(--line); box-sizing: border-box; }
+.list-table .list-item:hover .list-table-data { border-color: var(--cyan); box-shadow: 0 0 10px rgba(0,234,255,.25); }
+.list-table .list-table-data .data { display: none; }
+.list-table .list-table-data .data.title {
+  display: block;
+  width: auto !important;
+  padding: 8px 10px !important;
+  border: 0 !important;
+  text-align: left;
+}
+.list-table .data.title .add-edit-more { display: none; }
+.list-table .list-item:hover .data.title .add-edit-more { display: block; font-size: 11px; }
+
+/* Cover (kept invisible, not removed, so it still loads) */
+.list-table .list-table-data .data.image {
+  display: block !important;
+  position: fixed;
+  left: var(--panel-left);
+  top: 60px;
+  width: var(--panel-w) !important;
+  height: var(--cover-h);
+  padding: 0 !important;
+  border: 0 !important;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 50;
+}
+.list-table .list-table-data .data.image a { display: block; width: 211px !important; height: 300px !important; max-width: none !important; max-height: none !important; }
+.list-table .list-table-data .data.image img {
+  width: 211px !important;
+  height: 300px !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: cover;
+}
+.list-table .list-item:hover .data.image { visibility: visible; }
+
+/* Info lines under the cover */
+.list-table .list-item:hover .list-table-data .data:is(.type,.airing-started,.airing-finished,.genre,.genres,.demographic,.demographics,.studio,.season,.rated) {
+  display: block !important;
+  position: fixed;
+  left: var(--panel-left);
+  top: calc(var(--info-top) + var(--n) * var(--line-h));
+  width: var(--panel-w) !important;
+  height: var(--line-h);
+  line-height: var(--line-h);
+  padding: 0 !important;
+  border: 0 !important;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-align: left;
+  font: 500 12px "JetBrains Mono", monospace;
+  pointer-events: none;
+  z-index: 50;
+}
+.list-table .data:is(.type,.airing-started,.airing-finished,.genre,.genres,.demographic,.demographics,.studio,.season,.rated) :is(div,span,a) {
+  display: inline; width: auto; margin: 0; padding: 0; font: inherit;
+}
+.list-table .data.progress .icon-add-episode { display: none !important; }
+.list-table .data::before { color: var(--muted); font-weight: 700; }
+
+.data.genre, .data.genres { --n: 0; }
+.data.demographic, .data.demographics { --n: 1; }
+.data.season { --n: 2; }
+.data.studio { --n: 3; }
+.data.rated { --n: 4; }
+.data.airing-started { --n: 5; }
+.data.airing-finished { --n: 6; }
+.data.type { --n: 7; }
+
+.data.genre::before, .data.genres::before { content: "Genres: "; }
+.data.demographic::before, .data.demographics::before { content: "Target: "; }
+.data.season::before { content: "Season: "; }
+.data.studio::before { content: "Studio: "; }
+.data.rated::before { content: "Rated: "; }
+.data.airing-started::before { content: "Aired: "; }
+.data.airing-finished::before { content: "Finished: "; }
+.data.type::before { content: "Type: "; }
+
+/* Narrow screens: no side panel */
+@media (max-width: 900px) {
+  .list-block { margin: 0 8px !important; }
+  .list-table { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .list-table .list-item .list-table-data .data:not(.title,.progress,.score,.mal_score,.tags) { display: none !important; }
+}
+
+/* ===== Width limit ===== */
+.list-block { max-width: 1000px !important; margin-right: auto !important; }
+
+/* ===== Blue grid backdrop everywhere ===== */
+html body.ownlist, html body.ownlist[data-work] {
+  background: #07080d
+    linear-gradient(rgba(134,184,255,.09) 1px, transparent 1px) 0 0 / 32px 32px fixed !important;
+  background-image:
+    linear-gradient(rgba(134,184,255,.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(134,184,255,.09) 1px, transparent 1px) !important;
+}
+html body .list-container, html body .list-container .list-block,
+html body .list-container .list-unit, html body .list-container .list-table {
+  background: transparent !important;
+}
+
+/* ===== Entry: title, then scores, then tags ===== */
+.list-table .list-item .list-table-data {
+  display: flex !important;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  column-gap: 14px;
+  padding: 8px 10px;
+}
+.list-table .list-item .list-table-data .data.title { order: 1; flex: 0 0 100%; padding: 0 !important; }
+.list-table .list-item .list-table-data .data.score,
+.list-table .list-item .list-table-data .data.mal_score,
+.list-table .list-item .list-table-data .data.tags {
+  display: block !important;
+  width: auto !important;
+  height: auto;
+  padding: 4px 0 0 !important;
+  border: 0 !important;
+  text-align: left;
+}
+.list-table .list-item .list-table-data .data.score     { order: 2; }
+.list-table .list-item .list-table-data .data.mal_score { order: 3; font: 500 12px "JetBrains Mono", monospace; }
+.list-table .data.score :is(div,span,a),
+.list-table .data.mal_score :is(div,span,a) { display: inline; margin: 0; padding: 0; font: inherit; }
+.list-table .data.score::before     { content: "Score: "; }
+.list-table .data.mal_score::before { content: "MAL: "; }
+
+/* ===== Tag pills ===== */
+.list-table .list-item .list-table-data .data.tags { order: 4; flex: 0 0 100%; font-size: 0 !important; }
+.list-table .data.tags :is(div,span) { display: inline; width: auto; margin: 0; padding: 0; }
+.list-table .list-item .list-table-data .data.tags a {
+  display: inline-block;
+  margin: 4px 5px 0 0;
+  padding: 1px 9px;
+  font: 600 11px/17px Rajdhani, sans-serif !important;
+  color: var(--white) !important;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background:
+    linear-gradient(var(--panel), var(--panel)) padding-box,
+    linear-gradient(90deg, var(--cyan), var(--purple)) border-box;
+}
+.list-table .list-item .list-table-data .data.tags a:hover,
+.list-table .list-item .list-table-data .data.tags a:focus-visible {
+  color: #000 !important;
+  background: linear-gradient(90deg, var(--cyan), var(--purple)) border-box;
+}
+
+/* ===== Title colours (diamond keeps the status colour) ===== */
+.data.status.watching ~ .data.title { --st: var(--cyan); }
+.data.status.completed ~ .data.title { --st: var(--green); }
+.data.status.onhold ~ .data.title { --st: var(--yellow); }
+.data.status.dropped ~ .data.title { --st: var(--red); }
+.data.status.plantowatch ~ .data.title { --st: var(--purple); }
+.list-table .list-item .list-table-data .data.title .link { color: var(--white) !important; }
+.list-table .list-item .list-table-data .data.title .link:hover { color: var(--green) !important; }
+.list-table .data.title .link::before { background: var(--st, var(--white)); box-shadow: 0 0 8px var(--st, var(--white));}
+
+/* ===== Hide top header, footer and extra icons ===== */
+.header, #footer-block { display: none !important; }
+.malicon, .icon-watch2 { display: none !important; }
+
+/* ===== Small "edit tags" pencil, shown only on hover ===== */
+.list-table .list-item .list-table-data .data.tags a.edit {
+  display: inline-block !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 4px 0 0;
+  padding: 0 3px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  font-size: 0 !important;
+  line-height: 17px !important;
+  vertical-align: top;
+  opacity: 0;
+}
+.list-table .list-item .list-table-data .data.tags a.edit::after {
+  content: "\270E";
+  font-size: 12px;
+  color: var(--sc);
+}
+.list-table .list-item:hover .list-table-data .data.tags a.edit,
+.list-table .list-item .list-table-data .data.tags a.edit:focus-visible { opacity: 1; }
+.list-table .list-item .list-table-data .data.tags a.edit:hover { background: none; }
+.list-table .list-item .list-table-data .data.tags a.edit:hover::after { color: var(--cyan); }
+.list-table .data.tags textarea {
+  width: 100%;
+  height: 44px;
+  box-sizing: border-box;
+  font: 12px Rajdhani, sans-serif;
+  color: var(--text);
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+}
+
+/* ===== Progress, left of Score ===== */
+.list-table .list-item .list-table-data .data.progress {
+  display: block !important;
+  order: 2;
+  width: auto !important;
+  height: auto;
+  padding: 4px 0 0 !important;
+  border: 0 !important;
+  text-align: left;
+  font: 500 12px "JetBrains Mono", monospace;
+}
+.list-table .list-item .list-table-data .data.score { order: 3; }
+.list-table .list-item .list-table-data .data.mal_score { order: 4; }
+.list-table .list-item .list-table-data .data.tags { order: 5; }
+.list-table .data.progress :is(div,span,a) { display: inline; width: auto; margin: 0; padding: 0; font: inherit; }
+.list-table .data.progress::before { content: "Eps: "; }
+
+/* ===== Soft gradient on hover, no outline ===== */
+.list-container .list-table .list-item:hover .list-table-data {
+  background: linear-gradient(180deg, #0e2231 0%, #111625 65%, #11131f 100%) !important;
+  border-color: var(--line);
+  box-shadow: none;
+}
+
+/* ===== Side rail ===== */
+.list-menu-float {
+  background: linear-gradient(180deg, #111423, #080a11) !important;
+  border: 1px solid var(--line) !important;
+  border-left: 0px !important;
+  border-radius: 0 0;
+  box-shadow: 4px 0 20px rgba(183,124,255,.12);
+  z-index: 100 !important;
+}
+.list-menu-float .icon-menu {
+  position: relative;
+  background: transparent !important;
+  border-bottom: 1px solid rgba(134,184,255,.09) !important;
+  box-shadow: none;
+  transition: color .15s, background-color .15s;
+}
+.list-menu-float .icon-menu:last-child { border-bottom: 0 !important; }
+.list-menu-float .icon-menu:not(.profile):hover,
+.list-menu-float .icon-menu.anime-list {
+  color: var(--cyan) !important;
+  background: linear-gradient(90deg, rgba(0,234,255,.18), rgba(0,234,255,.03)) !important;
+  box-shadow: none;
+}
+.list-menu-float .icon-menu:not(.profile):hover svg,
+.list-menu-float .icon-menu.anime-list svg { filter: drop-shadow(0 0 5px var(--cyan)); }
+/* Arrow marking the current page */
+.list-menu-float .icon-menu.anime-list::after {
+  content: "";
+  position: absolute;
+  right: -1px; top: 50%;
+  margin-top: -5px;
+  border: 5px solid transparent;
+  border-right-color: var(--cyan);
+  border-left: 0;
+}
+.list-menu-float .icon-menu.profile {
+  display: none;
+}
+.list-menu-float .icon-menu .text {
+  background: var(--panel-2) !important;
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--cyan);
+  font: 700 12px "JetBrains Mono", monospace !important;
+}
+.list-menu-float .icon-menu .text a { color: var(--text) !important; }
+.list-menu-float .icon-menu .text a:hover { color: var(--cyan) !important; }
+
+/* ===== Softer side-rail glow ===== */
+.list-menu-float { box-shadow: 2px 0 8px rgba(183,124,255,.05); }
+.list-menu-float .icon-menu:not(.profile):hover,
+.list-menu-float .icon-menu.anime-list {
+  background: linear-gradient(90deg, rgba(0,234,255,.08), transparent) !important;
+}
+.list-menu-float .icon-menu:not(.profile):hover svg,
+.list-menu-float .icon-menu.anime-list svg { filter: drop-shadow(0 0 2px rgba(0,234,255,.35)); }
+
+/* ===== Side rail follows the selected category ===== */
+body { --rail: var(--blue); }
+body:has(.status-button.watching.on) { --rail: var(--cyan); }
+body:has(.status-button.completed.on) { --rail: var(--green); }
+body:has(.status-button.onhold.on) { --rail: var(--yellow); }
+body:has(.status-button.dropped.on) { --rail: var(--red); }
+body:has(.status-button.plantowatch.on) { --rail: var(--purple); }
+
+.list-menu-float .icon-menu:not(.profile) { color: var(--rail) !important; }
+.list-menu-float .icon-menu:not(.profile) svg { fill: currentColor; opacity: .7; }
+.list-menu-float .icon-menu:not(.profile):hover svg,
+.list-menu-float .icon-menu.anime-list svg {
+  opacity: 1;
+  filter: drop-shadow(0 0 2px color-mix(in srgb, var(--rail) 35%, transparent));
+}
+.list-menu-float .icon-menu:not(.profile):hover,
+.list-menu-float .icon-menu.anime-list {
+  color: var(--rail) !important;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--rail) 10%, transparent), transparent) !important;
+}
+.list-menu-float .icon-menu.anime-list::after { border-right-color: var(--rail); }
+.list-menu-float .icon-menu .text { border-left-color: var(--rail); }
+.list-menu-float .icon-menu .text a:hover { color: var(--rail) !important; }
+
+
+.list-menu-float .icon-menu.setting .text {
+  background: var(--panel-2) !important;
+  border: 1px solid var(--line) !important;
+  border-left: 2px solid var(--rail) !important;
+  padding: 0 !important;
+}
+.list-menu-float .icon-menu.setting .text a.link-list-setting,
+html body .list-menu-float .icon-menu.setting .text a.link-style-setting {
+  background: transparent !important;
+  color: var(--white) !important;
+  border: 0 !important;
+  font: 700 12px "JetBrains Mono", monospace !important;
+}
+.list-menu-float .icon-menu.setting .text a.link-list-setting {
+  border-bottom: 1px solid var(--line) !important;
+}
+.list-menu-float .icon-menu.setting .text a.link-list-setting:hover,
+.list-menu-float .icon-menu.setting .text a.link-style-setting:hover {
+  color: var(--rail) !important;
+  background: color-mix(in srgb, var(--rail) 10%, transparent) !important;
+}
+
+/* ===== Links follow status colours ===== */
+.list-table-data { --st: var(--rail); }
+.list-table-data:has(.data.status.watching) { --st: var(--cyan); }
+.list-table-data:has(.data.status.completed) { --st: var(--green); }
+.list-table-data:has(.data.status.onhold) { --st: var(--yellow); }
+.list-table-data:has(.data.status.dropped) { --st: var(--red); }
+.list-table-data:has(.data.status.plantowatch) { --st: var(--purple); }
+
+/* Page links: colour of the selected tab */
+.list-container a:not(.status-button),
+.list-stats a { color: var(--rail) !important; }
+
+/* Entry links (title, edit, more, progress, score): colour of that entry */
+.list-container .list-table .list-item .list-table-data .data a:not(.status-button),
+.list-container .list-table .list-item .list-table-data .data.title a.link { color: var(--st) !important; }
+
+/* Hover */
+.list-container a:not(.status-button):hover,
+.list-container .list-table .list-item .list-table-data .data a:not(.status-button):hover,
+.list-container .list-table .list-item .list-table-data .data.title a.link:hover { color: var(--white) !important; }
+
+/* Tag pills keep their own design */
+.list-container .list-table .list-item .list-table-data .data.tags a:not(.edit) { color: var(--white) !important; }
+.list-container .list-table .list-item .list-table-data .data.tags a:not(.edit):hover { color: #000 !important; }
+
+/* ===== Anime titles: var(--white) ===== */
+.list-container .list-table .list-item .list-table-data .data.title a.link { color: var(--white) !important; }
+.list-container .list-table .list-item .list-table-data .data.title a.link:hover { color: var(--st) !important; }
+
+
+/* ===== Status tabs: segmented buttons with cut corners ===== */
+html body .status-menu-container .status-menu a.status-button {
+  display: inline-block;
+  top: 8px;
+  height: 36px;
+  line-height: 34px;
+  box-sizing: border-box;
+  margin: 3px 0 3px -1px;
+  padding: 0 14px;
+  vertical-align: middle;
+  border: 1px solid var(--line);
+  background: #07080d !important;
+  color: #8e9ab8 !important;
+  font: 700 13px/34px "JetBrains Mono", monospace !important;
+  opacity: 1;
+}
+html body .status-menu-container .status-menu a.status-button:hover {
+  background: linear-gradient(180deg, #0e2231 0%, #111625 65%, #11131f 100%) !important;
+  color: var(--white) !important; }
+
+/* Cut top-left of the first and bottom-right of the last */
+html body .status-menu-container .status-menu a.status-button.all_anime {
+  clip-path: polygon(9px 0, 100% 0, 100% 100%, 0 100%, 0 9px);}
+html body .status-menu-container .status-menu a.status-button.all_anime:not(.on) {
+  background: linear-gradient(135deg, transparent 5.5px, var(--line) 5.5px 7.5px, transparent 7.5px), #07080d !important;}
+.status-menu-container .status-menu a.status-button.all_anime:not(.on):hover {
+  background: linear-gradient(180deg, #0e2231 0%, #111625 65%, #11131f 100%) !important;
+  color: var(--white) !important; }
+
+/* ===== Status bar: aligned with entries, search on the same row ===== */
+html body .list-container .status-menu-container {
+  display: flex !important;
+  align-items: center;
+  box-sizing: border-box;
+  width: auto !important;
+  height: auto !important;
+  min-height: 44px;
+  max-width: 1000px;
+  margin-left: calc(var(--panel-left) + var(--panel-w) + 30px) !important;
+  margin-right: 20px !important;
+  padding: 0;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+html body .status-menu-container::before,
+html body .status-menu-container::after { display: none !important; }
+html body .list-container .status-menu-container.fixed {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: none !important;
+}
+html body .status-menu-container .status-menu {
+  position: static;
+  width: auto !important;
+  margin: 0 !important;
+  text-align: left;
+}
+html body .status-menu-container .search-container {
+  position: static !important;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 0 auto !important;
+  padding: 0;
+}
+html body .status-menu-container .search-container #search-button {
+  position: static !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px; height: 36px;
+  margin: 0;
+  box-sizing: border-box;
+  border: 1px solid var(--line);
+  background: #07080d;
+  cursor: pointer;
+}
+html body .status-menu-container .search-container #search-box {
+  position: static !important;
+  margin: 0;
+}
+html body .status-menu-container .search-container #search-box input {
+  height: 36px;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0 10px;
+  outline: none !important;
+  border: none !Important;
+}
+@media (max-width: 900px) {
+  html body .list-container .status-menu-container { flex-wrap: wrap; margin: 0 8px !important; }
+}
+
+/* ===== Search button joined to the right of the tabs ===== */
+html body .list-container .status-menu-container { justify-content: flex-start; flex-wrap: nowrap; }
+html body .status-menu-container .status-menu { flex: 0 0 auto; display: flex !important; align-items: center; }
+html body .status-menu-container .search-container {
+  flex: 0 0 auto;
+  flex-direction: row;       /* button first, text box opens after it */
+  top: auto !important;
+  right: auto !important;
+  height: 36px;
+  margin: 0 0 0 -1px !important;
+}
+html body .status-menu-container .status-menu a.status-button { margin-top: 0; margin-bottom: 0; }
+html body .status-menu-container .search-container #search-button {
+  flex: 0 0 36px;
+  top: auto !important;
+  right: auto !important;
+  height: 36px;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%);
+  background: linear-gradient(315deg, transparent 5.5px, var(--line) 5.5px 7.5px, transparent 7.5px), #07080d;
+}
+
+/* ===== Search box opens to the right; button stays put ===== */
+html body .status-menu-container .search-container { position: relative !important; top: 8px !important; width: 36px; overflow: visible; }
+html body .status-menu-container .search-container #search-button { order: 1; margin: 0 !important; }
+html body .status-menu-container .search-container #search-box {
+  order: 2;
+  position: absolute !important;
+  left: calc(100% + 8px) !important;
+  right: auto !important;
+  top: 6px !important;
+}
+
+/* ===== Advanced options / filters popup ===== */
+body {
+  --status: var(--rail);
+  --bg-black: #07080d; --bg-black2: #0e101a; --bg-black3: #141726;
+  --bg-black4: #1b2033; --bg-black6: #8e9ab8;
+  --text-2: #C5CBE0; --text-3: #A7AAB8;
+  --font: Rajdhani, sans-serif;
+}
+html body.ownlist #fancybox-overlay {
+  background: rgba(3,4,8,.75) !important;
+  opacity: 1 !important;
+  backdrop-filter: blur(3px);
+}
+html body.ownlist #fancybox-outer {
+  background: var(--bg-black2) !important;
+  border: 1px solid var(--line);
+  border-radius: 0 !important;
+  box-shadow: 0 10px 30px rgba(0,0,0,.6) !important;
+}
+html body #fancybox-outer .fancy-bg { display: none; }
+html body #advanced-options {
+  background:
+    linear-gradient(rgba(134,184,255,.045) 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(90deg, rgba(134,184,255,.045) 1px, transparent 1px) 0 0 / 32px 32px,
+    var(--bg-black2) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 0;
+  box-shadow: 0 10px 30px rgba(0,0,0,.6);
+  color: var(--text-3);
+  font-family: var(--font);
+  clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+}
+html body #advanced-options::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 2px;
+  background: linear-gradient(90deg, var(--rail), transparent);
+}
+html body #advanced-options .advanced-options-header {
+  border-bottom: 1px solid var(--line) !important;
+  color: var(--text-2);
+  font: 700 16px/28px var(--font);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+html body #advanced-options .widget-header {
+  color: var(--bg-black6);
+  font: 700 12px/22px "JetBrains Mono", monospace !important;
+}
+html body #advanced-options input[type="text"],
+html body #advanced-options select {
+  background-color: var(--bg-black) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 0 !important;
+  color: var(--text-2) !important;
+  font: 600 13px var(--font) !important;
+}
+html body #advanced-options input[type="text"]:focus,
+html body #advanced-options select:focus { border-color: var(--rail) !important; outline: none; }
+
+/* Sort direction toggles */
+html body #advanced-options .sort-widget input[type="radio"] + label {
+  background: var(--bg-black) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 0 !important;
+  color: var(--bg-black6) !important;
+}
+html body #advanced-options .sort-widget input[type="radio"]:not(:disabled) + label:hover { color: var(--rail) !important; }
+html body #advanced-options .sort-widget input[type="radio"]:checked:not(:disabled) + label {
+  background: linear-gradient(100deg, var(--rail), color-mix(in srgb, var(--rail) 55%, #b9c4ff)) !important;
+  border-color: transparent !important;
+  color: var(--darkgrey) !important;
+}
+
+/* Apply / clear */
+html body #advanced-options .advanced-options-button a {
+  background: var(--bg-black) !important;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  color: var(--text-2) !important;
+  font: 700 12px/28px "JetBrains Mono", monospace;
+}
+html body #advanced-options .advanced-options-button a:hover { color: var(--rail) !important; border-color: var(--rail); }
+html body #advanced-options .advanced-options-button a.btn-apply {
+  background: linear-gradient(130deg, var(--sc), color-mix(in srgb,var(--sc) 40%, var(--smcgc))) !important;
+  border-color: transparent;
+  color: var(--darkgrey) !important;
+}
+
+/* ===== Keep every part of the list on the same 1000px edges ===== */
+html body .list-container .list-block { padding: 0 !important; }
+html body .list-container .list-block .list-unit,
+html body .list-container .list-block .list-status-title,
+html body .list-container .list-block .list-table,
+html body .list-container .list-block .list-stats {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  box-sizing: border-box !important;
+}
+
+/* ===== List on the right; tabs share the entries' left edge ===== */
+@media (min-width: 901px) {
+  html body .list-container .list-block,
+  html body .list-container .status-menu-container {
+    margin-left: max(calc(var(--panel-left) + var(--panel-w) + 30px), calc(100% - 1020px)) !important;
+    margin-right: 20px !important;
+    max-width: 1000px !important;}
+}
+
+/* ===== Cover size/position and list border ===== */
+html body .list-container .list-block .list-unit {
+  display: flow-root !important;
+  height: auto !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: none !important;
+}
+html body .list-container .list-block .list-unit .list-table { margin-bottom: 0 !important; border: 0 !important; }
+
+/* ===== Close the gap under the last row (matches the 8px at the top) ===== */
+html body .list-container { padding-bottom: 0 !important; margin-bottom: 0 !important; min-height: 0 !important; }
+html body .list-container .list-block {
+  min-height: 0 !important;
+  margin-bottom: 8px !important;
+  padding-bottom: 0 !important;
+}
+html body .list-container .list-block .list-unit { min-height: 0 !important; padding-bottom: 0 !important; }
+html body .list-container .list-unit .loading-space {
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* ===== Hover panel stays 20px left of the list on any screen width ===== */
+@media (min-width: 901px) {
+  html body .list-container .list-table .list-item .list-table-data .data {
+    /* list's left edge (100% - 1020px) minus cover width and 20px gap */
+    left: max(70px, calc(100% - 1251px)) !important;
+  }
+}
+
+/* airing status */
+.content-status,
+.rewatching,
+.rereading {
+  position: relative;
+  top: 0px;
+  left: 0px;
+  height: 20px;
+  color: transparent !important;
+  background: linear-gradient(
+    to right, 
+    #ffadad, #ffd6a5, #fdffb6, #caffbf, 
+    #9bf6ff, #a0c4ff, #bdb2ff, #ffc6ff);
+  background-size: 400% 400%;
+  animation: gradient-animation 3s ease infinite;
+  background-clip: text !important;
+  font: 700 14px "Segoe UI" !important;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-shadow: none;
+  transform: rotate(90deg);
+  transform-origin: left top;
+  pointer-events: none;
+  filter: none;
+}
+
+@keyframes gradient-animation {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ===== Purple glow, bottom right (part of the page background) ===== */
+html body.ownlist,
+html body.ownlist[data-work] {
+  background-image:
+    radial-gradient(circle at 100% 100%, rgba(150,0,255,.18) 0, rgba(80,0,255,.07) 25%, transparent 50%),
+    linear-gradient(rgba(134,184,255,.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(134,184,255,.09) 1px, transparent 1px) !important;
+  background-size: 100% 100%, 32px 32px, 32px 32px !important;
+  background-repeat: no-repeat, repeat, repeat !important;
+  background-attachment: fixed !important;
+}
+
+/* ===== No outer border around the list ===== */
+html body .list-container {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+html body .list-container::after,
+html body .list-container .list-block::after { border: 0 !important; box-shadow: none !important; }
+
+/* ===== Notes ===== */
+.notes .edit {
+  display: none
+}
+.notes .text:empty:after {
+  content: "\f044";
+  font: 11px fontawesome;
+  color: var(--muted);
+  cursor: pointer;
+}
+.notes .text:not(:empty) {
+  color: var(--muted) !important;
+  font-style: italic;
+}
+.list-table .list-item .notes .text:empty::after {
+  opacity: 0;
+}
+.list-table .list-item:hover .notes .text:empty::after,
+.list-table .list-item:focus-within .notes .text:empty::after {
+  opacity: 1;
+}
+
+/* status menu button modded */
+#status-menu .status-button {
+  font-size: 0 !important;
+}
+#status-menu .status-button:before {
+  letter-spacing: 0px;
+  font: 700 16px/34px "JetBrains Mono", fontawesome;
+  transition: color .25s ease-in-out;
+}
+#status-menu .status-button.all_anime:before {
+    content: "\f07b:/ALLL"; /*\e3a4*/
+}
+#status-menu .status-button.watching:before,
+#status-menu .status-button.reading:before {
+  content: "\e189:/NEOW"; /*\f599*/
+}
+#status-menu .status-button.completed:before {
+  content: "\e64e:/DONE"; /*\e389*/
+}
+#status-menu .status-button.onhold:before {
+  content: "\f65d:/HALT"; /*\f11a*/
+}
+#status-menu .status-button.dropped:before {
+  content: "\f65f:/NOPE"; /*\e379*/
+}
+#status-menu .status-button.plantowatch:before,
+#status-menu .status-button.plantoread:before {
+  content: "\e186:/SOON"; /*\e39b*/
+}
+
+/* score dropdown */
+.data.score select {
+  background: var(--darkgrey);
+  color: var(--text-3);
+}
+.data.score select option {
+  background: var(--darkgrey);
+  color: var(--text-3)
+}
+
+/* Days tags */
+/* Lightness - Chroma(satura) - Hue / Alpha */
+.list-table-data:has(.data.tags a[href$="tag=mon" i]) { --day: oklch(75% 0.2 30 / 30%); }
+.list-table-data:has(.data.tags a[href$="tag=tue" i]) { --day: oklch(79% 0.2 90 / 30%); }
+.list-table-data:has(.data.tags a[href$="tag=wed" i]) { --day: oklch(75% 0.2 140 / 30%); }
+.list-table-data:has(.data.tags a[href$="tag=thu" i]) { --day: oklch(75% 0.2 180 / 30%); }
+.list-table-data:has(.data.tags a[href$="tag=fri" i]) { --day: oklch(75% 0.2 250 / 30%); }
+.list-table-data:has(.data.tags a[href$="tag=sat" i]) { --day: oklch(75% 0.2 290 / 20%); }
+.list-table-data:has(.data.tags a[href$="tag=sun" i]) { --day: oklch(75% 0.2 350 / 30%); }
+
+.list-container .list-table .list-item:not(:hover) .list-table-data {
+  background: linear-gradient(var(--day, transparent), var(--panel-2, transparent)),hsl(220, 40%, 3%) !important;}
+
+/* Day tag pill gradients */
+.data.tags a[href$="tag=mon" i] { --cyan: oklch(78% 0.17 30);  --purple: oklch(82% 0.16 60); }
+.data.tags a[href$="tag=tue" i] { --cyan: oklch(88% 0.17 95);  --purple: oklch(80% 0.17 65); }
+.data.tags a[href$="tag=wed" i] { --cyan: oklch(85% 0.19 135); --purple: oklch(83% 0.15 165); }
+.data.tags a[href$="tag=thu" i] { --cyan: oklch(85% 0.14 180); --purple: oklch(80% 0.13 215); }
+.data.tags a[href$="tag=fri" i] { --cyan: oklch(78% 0.13 235); --purple: oklch(70% 0.17 265); }
+.data.tags a[href$="tag=sat" i] { --cyan: oklch(72% 0.17 285); --purple: oklch(75% 0.19 315); }
+.data.tags a[href$="tag=sun" i] { --cyan: oklch(75% 0.19 350); --purple: oklch(76% 0.17 15); }
+
+.data.tags a[href$="tag=inf" i] { --cyan: oklch(78% 0.17 30);  --purple: oklch(82% 0.16 60); }
+.data.tags a[href$="tag=Where" i] { --cyan: oklch(88% 0.17 95);  --purple: oklch(80% 0.17 65); }
+.data.tags a[href$="tag=Unko" i] { --cyan: oklch(85% 0.19 135); --purple: oklch(83% 0.15 165); }
+.data.tags a[href$="tag=pp" i] { --cyan: oklch(85% 0.14 180); --purple: oklch(80% 0.13 215); }
+.data.tags a[href$="tag=Ded" i] { --cyan: oklch(78% 0.13 235); --purple: oklch(70% 0.17 265); }
+.data.tags a[href$="tag=Gem" i] { --cyan: oklch(72% 0.17 285); --purple: oklch(75% 0.19 315); }
+.data.tags a[href$="tag=fav" i] { --cyan: oklch(75% 0.19 350); --purple: oklch(76% 0.17 15); }
+.data.tags a[href$="tag=flush" i] { --cyan: #fb3f5f; --purple: #ba1c31 ; }
+
+/* always filled tag pill
+.list-container .list-table .list-item .list-table-data .data.tags :is(a[href$="tag=mon" i], a[href$="tag=tue" i], a[href$="tag=wed" i], a[href$="tag=thu" i], a[href$="tag=fri" i], a[href$="tag=sat" i], a[href$="tag=sun" i]) {
+  background: linear-gradient(90deg, var(--cyan), var(--purple)) border-box !important;
+  color: #000 !important;}*/
