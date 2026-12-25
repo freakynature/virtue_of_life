@@ -26,7 +26,7 @@ a:hover,
 a:active {
   text-decoration: none !important;}
   
-/* ===== Page and grid backdrop ===== */
+/* Page and grid backdrop */
 body, body.ownlist {
   background-color: var(--bg) !important;
   background-image:
@@ -67,7 +67,7 @@ body, body.ownlist {
     --sc: var(--purple);
 }
 
-/* ===== Status tabs (like "Overview / Swap plan") ===== */
+/* Status tabs (like "Overview / Swap plan") */
 .status-menu-container {
   background: var(--panel) !important;
   border-top: 1px solid var(--cyan);
@@ -80,7 +80,7 @@ body, body.ownlist {
   background: var(--panel-2); color: var(--text); border-radius: 0px;
 }
 
-/* ===== Status tabs in their status colours ===== */
+/* Status tabs in their status colours */
 .status-menu-container .status-menu a.status-button { color: var(--sc) !important; opacity: .75; }
 .status-menu-container .status-menu a.status-button:hover { color: var(--sc) !important; opacity: 1; }
 .status-menu-container .status-menu a.status-button.on,
@@ -91,7 +91,7 @@ body, body.ownlist {
   opacity: 1;
 }
 
-/* ===== Main panel ===== */
+/* Main panel */
 .list-block { background: transparent !important; }
 .list-unit {
   background: var(--panel) !important;
@@ -108,7 +108,7 @@ body, body.ownlist {
   font-weight: 700;
 }
 
-/* BIG TEXT watching,on hold, completed etc*/
+/* BIG TEXT watching,on hold, completed etc */
 .list-unit .list-status-title .text { padding-left: 20px; color: var(--text-3) !important}
 /* gradient / next to ^ */
 .list-unit .list-status-title .text::before {
@@ -122,7 +122,7 @@ body, body.ownlist {
 }
 .list-unit .list-status-title .stats a { color: var(--muted) !important; }
 
-/* ===== Table ===== */
+/* Table */
 .list-table { background: transparent !important; border-collapse: collapse; }
 .list-table .list-table-header .header-title {
   background: var(--bg) !important;
@@ -154,7 +154,7 @@ body, body.ownlist {
 }
 .list-table .list-table-data .data.image img:hover { border-color: var(--cyan); }
 
-/* ===== Status colours and diamond markers ===== */
+/* Status colours and diamond markers */
 .list-table .data.status { width: 4px; }
 .list-table .data.status.watching   { background: var(--cyan) !important; }
 .list-table .data.status.completed  { background: var(--green) !important; }
@@ -185,7 +185,7 @@ body, body.ownlist {
 .list-table .more-info,
 .list-table .more-info td { background: var(--bg) !important; color: var(--muted); border-color: var(--line) !important; }
 
-/* ===== Totals bar (stat tile) ===== */
+/* Totals bar (stat tile) */
 .list-stats {
   background: var(--panel) !important;
   border: 1px solid var(--line);
@@ -196,14 +196,12 @@ body, body.ownlist {
   padding-top: 6px;
 }
 
-/* ===== Keyboard focus ===== */
+/* Keyboard focus */
 .list-container a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
 
-/* =========================================================
-   TITLE GRID + HOVER PANEL
-   ========================================================= */
+/* TITLE GRID + HOVER PANEL */
 :root {
-  --cols: 3;            /* change to 5 if you like */
+  --cols: 3; /* column amount */
   --panel-left: 60px;
   --panel-w: 211px;
   --panel-top: 62px;
@@ -319,10 +317,10 @@ body, body.ownlist {
   .list-table .list-item .list-table-data .data:not(.title,.progress,.score,.mal_score,.tags) { display: none !important; }
 }
 
-/* ===== Width limit ===== */
+/* Width limit */
 .list-block { max-width: 1000px !important; margin-right: auto !important; }
 
-/* ===== Blue grid backdrop everywhere ===== */
+/* Blue grid backdrop everywhere */
 html body.ownlist, html body.ownlist[data-work] {
   background: #07080d
     linear-gradient(rgba(134,184,255,.09) 1px, transparent 1px) 0 0 / 32px 32px fixed !important;
@@ -335,7 +333,7 @@ html body .list-container .list-unit, html body .list-container .list-table {
   background: transparent !important;
 }
 
-/* ===== Entry: title, then scores, then tags ===== */
+/* Entry: title, then scores, then tags */
 .list-table .list-item .list-table-data {
   display: flex !important;
   flex-wrap: wrap;
@@ -361,7 +359,7 @@ html body .list-container .list-unit, html body .list-container .list-table {
 .list-table .data.score::before     { content: "Score: "; }
 .list-table .data.mal_score::before { content: "MAL: "; }
 
-/* ===== Tag pills ===== */
+/* Tag pills */
 .list-table .list-item .list-table-data .data.tags { order: 4; flex: 0 0 100%; font-size: 0 !important; }
 .list-table .data.tags :is(div,span) { display: inline; width: auto; margin: 0; padding: 0; }
 .list-table .list-item .list-table-data .data.tags a {
@@ -382,7 +380,7 @@ html body .list-container .list-unit, html body .list-container .list-table {
   background: linear-gradient(90deg, var(--cyan), var(--purple)) border-box;
 }
 
-/* ===== Title colours (diamond keeps the status colour) ===== */
+/* Title colours (diamond keeps the status colour) */
 .data.status.watching ~ .data.title { --st: var(--cyan); }
 .data.status.completed ~ .data.title { --st: var(--green); }
 .data.status.onhold ~ .data.title { --st: var(--yellow); }
@@ -392,11 +390,11 @@ html body .list-container .list-unit, html body .list-container .list-table {
 .list-table .list-item .list-table-data .data.title .link:hover { color: var(--green) !important; }
 .list-table .data.title .link::before { background: var(--st, var(--white)); box-shadow: 0 0 8px var(--st, var(--white));}
 
-/* ===== Hide top header, footer and extra icons ===== */
+/* Hide top header, footer and extra icons */
 .header, #footer-block { display: none !important; }
 .malicon, .icon-watch2 { display: none !important; }
 
-/* ===== Small "edit tags" pencil, shown only on hover ===== */
+/* Small "edit tags" pencil, shown only on hover */
 .list-table .list-item .list-table-data .data.tags a.edit {
   display: inline-block !important;
   width: auto !important;
@@ -431,7 +429,7 @@ html body .list-container .list-unit, html body .list-container .list-table {
   border: 1px solid var(--line);
 }
 
-/* ===== Progress, left of Score ===== */
+/* Progress, left of Score */
 .list-table .list-item .list-table-data .data.progress {
   display: block !important;
   order: 2;
@@ -448,14 +446,14 @@ html body .list-container .list-unit, html body .list-container .list-table {
 .list-table .data.progress :is(div,span,a) { display: inline; width: auto; margin: 0; padding: 0; font: inherit; }
 .list-table .data.progress::before { content: "Eps: "; }
 
-/* ===== Soft gradient on hover, no outline ===== */
+/* Soft gradient on hover, no outline */
 .list-container .list-table .list-item:hover .list-table-data {
   background: linear-gradient(180deg, #0e2231 0%, #111625 65%, #11131f 100%) !important;
   border-color: var(--line);
   box-shadow: none;
 }
 
-/* ===== Side rail ===== */
+/* Side rail */
 .list-menu-float {
   background: linear-gradient(180deg, #111423, #080a11) !important;
   border: 1px solid var(--line) !important;
@@ -502,7 +500,7 @@ html body .list-container .list-unit, html body .list-container .list-table {
 .list-menu-float .icon-menu .text a { color: var(--text) !important; }
 .list-menu-float .icon-menu .text a:hover { color: var(--cyan) !important; }
 
-/* ===== Softer side-rail glow ===== */
+/* Softer side-rail glow */
 .list-menu-float { box-shadow: 2px 0 8px rgba(183,124,255,.05); }
 .list-menu-float .icon-menu:not(.profile):hover,
 .list-menu-float .icon-menu.anime-list {
@@ -511,7 +509,7 @@ html body .list-container .list-unit, html body .list-container .list-table {
 .list-menu-float .icon-menu:not(.profile):hover svg,
 .list-menu-float .icon-menu.anime-list svg { filter: drop-shadow(0 0 2px rgba(0,234,255,.35)); }
 
-/* ===== Side rail follows the selected category ===== */
+/* Side rail follows the selected category */
 body { --rail: var(--blue); }
 body:has(.status-button.watching.on) { --rail: var(--cyan); }
 body:has(.status-button.completed.on) { --rail: var(--green); }
@@ -535,30 +533,32 @@ body:has(.status-button.plantowatch.on) { --rail: var(--purple); }
 .list-menu-float .icon-menu .text { border-left-color: var(--rail); }
 .list-menu-float .icon-menu .text a:hover { color: var(--rail) !important; }
 
-
-.list-menu-float .icon-menu.setting .text {
-  background: var(--panel-2) !important;
-  border: 1px solid var(--line) !important;
-  border-left: 2px solid var(--rail) !important;
+html body .list-menu-float .icon-menu.setting .text {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
   padding: 0 !important;
 }
-.list-menu-float .icon-menu.setting .text a.link-list-setting,
-html body .list-menu-float .icon-menu.setting .text a.link-style-setting {
-  background: transparent !important;
-  color: var(--white) !important;
+html body .list-menu-float .icon-menu.setting .text a.link-list-setting,
+html body .list-menu-float .icon-menu.setting .text a.link-list-setting:hover,
+html body .list-menu-float .icon-menu.setting .text a.link-style-setting,
+html body .list-menu-float .icon-menu.setting .text a.link-style-setting:hover {
   border: 0 !important;
-  font: 700 12px "JetBrains Mono", monospace !important;
+  box-shadow: none !important;
+  color: var(--text) !important;
+  font: 700 12px/48px "JetBrains Mono", monospace !important;
+  background:
+    linear-gradient(var(--rail), var(--rail)) left center / 2px 20px no-repeat,
+    linear-gradient(var(--line), var(--line)) right center / 1px 20px no-repeat,
+    linear-gradient(var(--panel-2), var(--panel-2)) center / 100% 18px no-repeat,
+    linear-gradient(var(--line), var(--line)) center / 100% 20px no-repeat !important;
 }
-.list-menu-float .icon-menu.setting .text a.link-list-setting {
-  border-bottom: 1px solid var(--line) !important;
-}
-.list-menu-float .icon-menu.setting .text a.link-list-setting:hover,
-.list-menu-float .icon-menu.setting .text a.link-style-setting:hover {
-  color: var(--rail) !important;
-  background: color-mix(in srgb, var(--rail) 10%, transparent) !important;
+html body .list-menu-float .icon-menu.setting .text a.link-list-setting:hover,
+html body .list-menu-float .icon-menu.setting .text a.link-style-setting:hover {
+  color: var(--text) !important;
 }
 
-/* ===== Links follow status colours ===== */
+/* Links follow status colours */
 .list-table-data { --st: var(--rail); }
 .list-table-data:has(.data.status.watching) { --st: var(--cyan); }
 .list-table-data:has(.data.status.completed) { --st: var(--green); }
@@ -583,12 +583,12 @@ html body .list-menu-float .icon-menu.setting .text a.link-style-setting {
 .list-container .list-table .list-item .list-table-data .data.tags a:not(.edit) { color: var(--white) !important; }
 .list-container .list-table .list-item .list-table-data .data.tags a:not(.edit):hover { color: #000 !important; }
 
-/* ===== Anime titles: var(--white) ===== */
+/* Anime titles: var(--white) */
 .list-container .list-table .list-item .list-table-data .data.title a.link { color: var(--white) !important; }
 .list-container .list-table .list-item .list-table-data .data.title a.link:hover { color: var(--st) !important; }
 
 
-/* ===== Status tabs: segmented buttons with cut corners ===== */
+/* Status tabs: segmented buttons with cut corners */
 html body .status-menu-container .status-menu a.status-button {
   display: inline-block;
   top: 8px;
@@ -617,7 +617,7 @@ html body .status-menu-container .status-menu a.status-button.all_anime:not(.on)
   background: linear-gradient(180deg, #0e2231 0%, #111625 65%, #11131f 100%) !important;
   color: var(--white) !important; }
 
-/* ===== Status bar: aligned with entries, search on the same row ===== */
+/* Status bar: aligned with entries, search on the same row */
 html body .list-container .status-menu-container {
   display: flex !important;
   align-items: center;
@@ -685,7 +685,7 @@ html body .status-menu-container .search-container #search-box input {
   html body .list-container .status-menu-container { flex-wrap: wrap; margin: 0 8px !important; }
 }
 
-/* ===== Search button joined to the right of the tabs ===== */
+/* Search button joined to the right of the tabs */
 html body .list-container .status-menu-container { justify-content: flex-start; flex-wrap: nowrap; }
 html body .status-menu-container .status-menu { flex: 0 0 auto; display: flex !important; align-items: center; }
 html body .status-menu-container .search-container {
@@ -706,7 +706,7 @@ html body .status-menu-container .search-container #search-button {
   background: linear-gradient(315deg, transparent 5.5px, var(--line) 5.5px 7.5px, transparent 7.5px), #07080d;
 }
 
-/* ===== Search box opens to the right; button stays put ===== */
+/* Search box opens to the right; button stays put */
 html body .status-menu-container .search-container { position: relative !important; top: 8px !important; width: 36px; overflow: visible; }
 html body .status-menu-container .search-container #search-button { order: 1; margin: 0 !important; }
 html body .status-menu-container .search-container #search-box {
@@ -717,7 +717,7 @@ html body .status-menu-container .search-container #search-box {
   top: 6px !important;
 }
 
-/* ===== Advanced options / filters popup ===== */
+/* Advanced options / filters popup */
 body {
   --status: var(--rail);
   --bg-black: #07080d; --bg-black2: #0e101a; --bg-black3: #141726;
@@ -807,7 +807,7 @@ html body #advanced-options .advanced-options-button a.btn-apply {
   color: var(--darkgrey) !important;
 }
 
-/* ===== Keep every part of the list on the same 1000px edges ===== */
+/* Keep every part of the list on the same 1000px edges */
 html body .list-container .list-block { padding: 0 !important; }
 html body .list-container .list-block .list-unit,
 html body .list-container .list-block .list-status-title,
@@ -820,7 +820,7 @@ html body .list-container .list-block .list-stats {
   box-sizing: border-box !important;
 }
 
-/* ===== List on the right; tabs share the entries' left edge ===== */
+/* List on the right; tabs share the entries' left edge */
 @media (min-width: 901px) {
   html body .list-container .list-block,
   html body .list-container .status-menu-container {
@@ -829,7 +829,7 @@ html body .list-container .list-block .list-stats {
     max-width: 1000px !important;}
 }
 
-/* ===== Cover size/position and list border ===== */
+/* Cover size/position and list border */
 html body .list-container .list-block .list-unit {
   display: flow-root !important;
   height: auto !important;
@@ -838,7 +838,7 @@ html body .list-container .list-block .list-unit {
 }
 html body .list-container .list-block .list-unit .list-table { margin-bottom: 0 !important; border: 0 !important; }
 
-/* ===== Close the gap under the last row (matches the 8px at the top) ===== */
+/* Close the gap under the last row (matches the 8px at the top) */
 html body .list-container { padding-bottom: 0 !important; margin-bottom: 0 !important; min-height: 0 !important; }
 html body .list-container .list-block {
   min-height: 0 !important;
@@ -853,7 +853,7 @@ html body .list-container .list-unit .loading-space {
   padding: 0 !important;
 }
 
-/* ===== Hover panel stays 20px left of the list on any screen width ===== */
+/* Hover panel stays 20px left of the list on any screen width */
 @media (min-width: 901px) {
   html body .list-container .list-table .list-item .list-table-data .data {
     /* list's left edge (100% - 1020px) minus cover width and 20px gap */
@@ -893,7 +893,7 @@ html body .list-container .list-unit .loading-space {
   100% { background-position: 0% 50%; }
 }
 
-/* ===== Purple glow, bottom right (part of the page background) ===== */
+/* Purple glow, bottom right (part of the page background) */
 html body.ownlist,
 html body.ownlist[data-work] {
   background-image:
@@ -905,7 +905,7 @@ html body.ownlist[data-work] {
   background-attachment: fixed !important;
 }
 
-/* ===== No outer border around the list ===== */
+/* No outer border around the list */
 html body .list-container {
   border: 0 !important;
   outline: 0 !important;
@@ -914,7 +914,7 @@ html body .list-container {
 html body .list-container::after,
 html body .list-container .list-block::after { border: 0 !important; box-shadow: none !important; }
 
-/* ===== Notes ===== */
+/* Notes */
 .notes .edit {
   display: none
 }
@@ -941,8 +941,8 @@ html body .list-container .list-block::after { border: 0 !important; box-shadow:
   font-size: 0 !important;
 }
 #status-menu .status-button:before {
-  letter-spacing: 0px;
-  font: 700 16px/34px "JetBrains Mono", fontawesome;
+  letter-spacing: 1px;
+  font: 700 16px/34px "JetBrains Mono", fontawesome !important;
   transition: color .25s ease-in-out;
 }
 #status-menu .status-button.all_anime:before {
@@ -979,11 +979,11 @@ html body .list-container .list-block::after { border: 0 !important; box-shadow:
 /* Days tags */
 /* Lightness - Chroma(satura) - Hue / Alpha */
 .list-table-data:has(.data.tags a[href$="tag=mon" i]) { --day: oklch(75% 0.2 30 / 30%); }
-.list-table-data:has(.data.tags a[href$="tag=tue" i]) { --day: oklch(79% 0.2 90 / 30%); }
+.list-table-data:has(.data.tags a[href$="tag=tue" i]) { --day: oklch(80% 0.2 90 / 34%); }
 .list-table-data:has(.data.tags a[href$="tag=wed" i]) { --day: oklch(75% 0.2 140 / 30%); }
 .list-table-data:has(.data.tags a[href$="tag=thu" i]) { --day: oklch(75% 0.2 180 / 30%); }
 .list-table-data:has(.data.tags a[href$="tag=fri" i]) { --day: oklch(75% 0.2 250 / 30%); }
-.list-table-data:has(.data.tags a[href$="tag=sat" i]) { --day: oklch(75% 0.2 290 / 20%); }
+.list-table-data:has(.data.tags a[href$="tag=sat" i]) { --day: oklch(75% 0.2 290 / 23%); }
 .list-table-data:has(.data.tags a[href$="tag=sun" i]) { --day: oklch(75% 0.2 350 / 30%); }
 
 .list-container .list-table .list-item:not(:hover) .list-table-data {
@@ -998,16 +998,45 @@ html body .list-container .list-block::after { border: 0 !important; box-shadow:
 .data.tags a[href$="tag=sat" i] { --cyan: oklch(72% 0.17 285); --purple: oklch(75% 0.19 315); }
 .data.tags a[href$="tag=sun" i] { --cyan: oklch(75% 0.19 350); --purple: oklch(76% 0.17 15); }
 
-.data.tags a[href$="tag=inf" i] { --cyan: oklch(78% 0.17 30);  --purple: oklch(82% 0.16 60); }
-.data.tags a[href$="tag=Where" i] { --cyan: oklch(88% 0.17 95);  --purple: oklch(80% 0.17 65); }
-.data.tags a[href$="tag=Unko" i] { --cyan: oklch(85% 0.19 135); --purple: oklch(83% 0.15 165); }
-.data.tags a[href$="tag=pp" i] { --cyan: oklch(85% 0.14 180); --purple: oklch(80% 0.13 215); }
-.data.tags a[href$="tag=Ded" i] { --cyan: oklch(78% 0.13 235); --purple: oklch(70% 0.17 265); }
-.data.tags a[href$="tag=Gem" i] { --cyan: oklch(72% 0.17 285); --purple: oklch(75% 0.19 315); }
-.data.tags a[href$="tag=fav" i] { --cyan: oklch(75% 0.19 350); --purple: oklch(76% 0.17 15); }
-.data.tags a[href$="tag=flush" i] { --cyan: #fb3f5f; --purple: #ba1c31 ; }
+.data.tags a[href$="tag=inf" i] { --cyan: hsl(185, 21%, 89%); --purple: hsl(180, 3%, 65%); }
+.data.tags a[href$="tag=Unko" i] { --cyan: hsl(49, 100%, 67%); --purple: hsl(34, 89%, 62%); }
+.data.tags a[href$="tag=pp" i] { --cyan: hsl(158, 75%, 60%); --purple: hsl(110, 75%, 64%); }
+.data.tags a[href$="tag=Ded" i] { --cyan: hsl(17, 95%, 65%); --purple: hsl(0, 70%, 55%); }
+.data.tags a[href$="tag=Where" i] { --cyan: hsl(195, 89%, 74%); --purple: hsl(211, 73%, 60%); }
+.data.tags a[href$="tag=Gem" i] { --cyan: hsl(245, 100%, 79%); --purple: hsl(282, 100%, 76%); }
+.data.tags a[href$="tag=fav" i] { --cyan: hsl(328, 100%, 73%); --purple: hsl(353, 100%, 75%); }
+.data.tags a[href$="tag=flush" i] { --cyan: hsl(350, 95%, 65%); --purple: hsl(334, 95%, 40%); }
 
 /* always filled tag pill
 .list-container .list-table .list-item .list-table-data .data.tags :is(a[href$="tag=mon" i], a[href$="tag=tue" i], a[href$="tag=wed" i], a[href$="tag=thu" i], a[href$="tag=fri" i], a[href$="tag=sat" i], a[href$="tag=sun" i]) {
   background: linear-gradient(90deg, var(--cyan), var(--purple)) border-box !important;
   color: #000 !important;}*/
+  
+/* Custom category header text */
+.list-unit .list-status-title .text {
+  font-size: 0 !important;
+  letter-spacing: 0 !important;
+}
+.list-unit .list-status-title .text::after {
+  font-size: 22px;
+  letter-spacing: 3px;
+}
+.list-unit.watching .list-status-title .text::after { content: "WATCHING"; }
+.list-unit.reading .list-status-title .text::after { content: "READING"; }
+.list-unit.completed .list-status-title .text::after { content: "FINISHED"; }
+.list-unit.onhold .list-status-title .text::after { content: "ON HOLD"; }
+.list-unit.dropped .list-status-title .text::after { content: "NOT INTERESTED"; }
+.list-unit.plantowatch .list-status-title .text::after,
+.list-unit.plantoread .list-status-title .text::after { content: "PLANNED"; }
+.list-unit.all_anime .list-status-title .text::after,
+.list-unit.all_manga .list-status-title .text::after { content: "ALLL"; }
+
+/* ===== Match the 720p layout on larger screens ===== */
+/* 1080p = 1.5 × 720p */
+@media (min-width: 1800px) {
+  html { zoom: 1.5; }
+}
+/* 1440p = 2 × 720p */
+@media (min-width: 2400px) {
+  html { zoom: 2; }
+}
