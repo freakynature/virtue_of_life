@@ -243,7 +243,7 @@ body, html body.ownlist, html body.ownlist[data-work] {
 .list-table .list-item:hover .data.image { visibility: visible; }
 
 /* Info lines under the cover */
-.list-table .list-item:hover .list-table-data .data:is(.type,.airing-started,.airing-finished,.genre,.genres,.demographic,.demographics,.studio,.season,.rated) {
+.list-table .list-item:hover .list-table-data .data:is(.type,.airing-started,.airing-finished,.genre,.genres,.demographic,.demographics,.studio,.season,.rated,.magazine,.volume) {
   display: block !important;
   position: fixed;
   left: var(--panel-left);
@@ -261,7 +261,7 @@ body, html body.ownlist, html body.ownlist[data-work] {
   pointer-events: none;
   z-index: 50;
 }
-.list-table .data:is(.type,.airing-started,.airing-finished,.genre,.genres,.demographic,.demographics,.studio,.season,.rated) :is(div,span,a) {
+.list-table .data:is(.type,.airing-started,.airing-finished,.genre,.genres,.demographic,.demographics,.studio,.season,.rated,.magazine,.volume) :is(div,span,a) {
   display: inline; width: auto; margin: 0; padding: 0; font: inherit;
 }
 .list-table .data.progress .icon-add-episode { display: none !important; }
@@ -285,11 +285,15 @@ body, html body.ownlist, html body.ownlist[data-work] {
 .data.airing-finished::before { content: "Finished: "; }
 .data.type::before { content: "Type: "; }
 
+/* MAL can output demographics as a second "genre" cell */
+.data.genre ~ .data.genre { --n: 1; }
+.data.genre ~ .data.genre::before { content: "Target: "; }
+
 /* Narrow screens: no side panel */
 @media (max-width: 900px) {
   .list-block { margin: 0 8px !important; }
   .list-table { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .list-table .list-item .list-table-data .data:not(.title,.progress,.score,.mal_score,.tags) { display: none !important; }
+  .list-table .list-item .list-table-data .data:not(.title,.progress,.chapter,.score,.mal_score,.tags) { display: none !important; }
 }
 
 /* Width limit */
@@ -416,24 +420,12 @@ html body .list-container .list-unit, html body .list-container .list-table {
   transition: color .15s, background-color .15s;
 }
 .list-menu-float .icon-menu:last-child { border-bottom: 0 !important; }
-.list-menu-float .icon-menu:not(.profile):hover,
-.list-menu-float .icon-menu.anime-list {
+.list-menu-float .icon-menu:not(.profile):hover {
   color: var(--cyan) !important;
   background: linear-gradient(90deg, rgba(0,234,255,.18), rgba(0,234,255,.03)) !important;
   box-shadow: none;
 }
-.list-menu-float .icon-menu:not(.profile):hover svg,
-.list-menu-float .icon-menu.anime-list svg { filter: drop-shadow(0 0 5px var(--cyan)); }
-/* Arrow marking the current page */
-.list-menu-float .icon-menu.anime-list::after {
-  content: "";
-  position: absolute;
-  right: -1px; top: 50%;
-  margin-top: -5px;
-  border: 5px solid transparent;
-  border-right-color: var(--cyan);
-  border-left: 0;
-}
+.list-menu-float .icon-menu:not(.profile):hover svg { filter: drop-shadow(0 0 5px var(--cyan)); }
 .list-menu-float .icon-menu.profile { display: none; }
 .list-menu-float .icon-menu .text {
   background: var(--panel-2) !important;
@@ -446,10 +438,8 @@ html body .list-container .list-unit, html body .list-container .list-table {
 
 /* Softer side-rail glow */
 .list-menu-float { box-shadow: 2px 0 8px rgba(183,124,255,.05); }
-.list-menu-float .icon-menu:not(.profile):hover,
-.list-menu-float .icon-menu.anime-list { background: linear-gradient(90deg, rgba(0,234,255,.08), transparent) !important; }
-.list-menu-float .icon-menu:not(.profile):hover svg,
-.list-menu-float .icon-menu.anime-list svg { filter: drop-shadow(0 0 2px rgba(0,234,255,.35)); }
+.list-menu-float .icon-menu:not(.profile):hover { background: linear-gradient(90deg, rgba(0,234,255,.08), transparent) !important; }
+.list-menu-float .icon-menu:not(.profile):hover svg { filter: drop-shadow(0 0 2px rgba(0,234,255,.35)); }
 
 /* Side rail follows the selected category */
 body { --rail: var(--blue); }
@@ -461,17 +451,14 @@ body:has(.status-button.plantowatch.on) { --rail: var(--purple); }
 
 .list-menu-float .icon-menu:not(.profile) { color: var(--rail) !important; }
 .list-menu-float .icon-menu:not(.profile) svg { fill: currentColor; opacity: .7; }
-.list-menu-float .icon-menu:not(.profile):hover svg,
-.list-menu-float .icon-menu.anime-list svg {
+.list-menu-float .icon-menu:not(.profile):hover svg {
   opacity: 1;
   filter: drop-shadow(0 0 2px color-mix(in srgb, var(--rail) 35%, transparent));
 }
-.list-menu-float .icon-menu:not(.profile):hover,
-.list-menu-float .icon-menu.anime-list {
+.list-menu-float .icon-menu:not(.profile):hover {
   color: var(--rail) !important;
   background: linear-gradient(90deg, color-mix(in srgb, var(--rail) 10%, transparent), transparent) !important;
 }
-.list-menu-float .icon-menu.anime-list::after { border-right-color: var(--rail); }
 .list-menu-float .icon-menu .text { border-left-color: var(--rail); }
 .list-menu-float .icon-menu .text a:hover { color: var(--rail) !important; }
 
@@ -1075,3 +1062,42 @@ html body .list-container .list-table .list-table-header .header-title a:hover {
   background: linear-gradient(90deg, color-mix(in srgb, var(--rail) 22%, transparent), transparent);
 }
 html body .list-container .list-table .list-table-header .header-title a:hover::before { background: var(--rail); border-color: var(--rail); }
+
+/* ===== MANGA LIST ===== */
+/* Info lines: manga order, no gaps */
+body.manga .data.genre, body.manga .data.genres { --n: 0; }
+body.manga .data.demographic, body.manga .data.demographics,
+body.manga .data.genre ~ .data.genre { --n: 1; }
+body.manga .data.magazine { --n: 2; }
+body.manga .data.volume { --n: 3; }
+body.manga .data.airing-started { --n: 4; }
+body.manga .data.airing-finished { --n: 5; }
+body.manga .data.type { --n: 6; }
+body.manga .data.magazine::before { content: "Magazine: "; }
+body.manga .data.volume::before { content: "Volumes: "; }
+body.manga .data.airing-started::before { content: "Published: "; }
+
+/* Chapters, left of Score */
+.list-table .list-item .list-table-data .data.chapter {
+  display: block !important;
+  order: 2;
+  width: auto !important;
+  height: auto;
+  padding: 4px 0 0 !important;
+  border: 0 !important;
+  text-align: left;
+  font: 500 12px "JetBrains Mono", monospace;
+}
+.list-table .data:is(.chapter,.volume) :is(div,span,a) { display: inline; width: auto; margin: 0; padding: 0; font: inherit; }
+.list-table .data.chapter::before { content: "Ch: "; }
+.list-table .data :is(.icon-add-chapter,.icon-add-volume) { display: none !important; }
+
+/* Reading / Plan to Read colours */
+body:has(.status-button.reading.on) { --rail: var(--cyan); }
+body:has(.status-button.plantoread.on) { --rail: var(--purple); }
+.list-table .data.status.reading { background: var(--cyan) !important; }
+.list-table .data.status.plantoread { background: var(--purple) !important; }
+.list-table-data:has(.data.status.reading) { --st: var(--cyan); }
+.list-table-data:has(.data.status.plantoread) { --st: var(--purple); }
+.data.status.reading ~ .data.title { --st: var(--cyan); }
+.data.status.plantoread ~ .data.title { --st: var(--purple); }
