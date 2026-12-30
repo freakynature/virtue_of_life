@@ -1,9 +1,9 @@
-/* MAL modern list: terminal dashboard */
+/* Terminal list design */
 @\import url("https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap");
 
 :root{
-  --bg:hsl(0, 0%, 8%); --line:hsl(0, 0%, 17%); --dim:hsl(0, 0%, 47%); --text:hsl(0, 0%, 79%); --hi:hsl(0, 0%, 100%); --speed:.2s; --on:hsl(100, 46%, 39%);
-  --all:hsl(255, 92%, 76%); --cur:hsl(124, 55%, 60%); --done:hsl(217, 100%, 68%); --hold:hsl(43, 85%, 62%); --drop:hsl(3, 100%, 70%); --plan:hsl(217, 12%, 79%); --dot:hsl(185, 100%, 68%);
+  --bg:hsl(0, 0%, 8%); --line:hsl(0, 0%, 17%); --dim:hsl(0, 0%, 47%); --text:hsl(0, 0%, 70%); --hi:hsl(0, 0%, 90%); --speed:.2s; --on:hsl(100, 46%, 39%);
+  --all:hsl(217, 12%, 79%); --cur:hsl(124, 55%, 60%); --done:hsl(217, 100%, 68%); --hold:hsl(43, 85%, 62%); --drop:hsl(3, 100%, 70%); --plan:hsl(255, 92%, 76%); --dot:hsl(185, 100%, 68%);
   --x:max(128px, calc(50vw - 380px));   /* left edge of dashboard */
   --side:calc(var(--x) - 120px);        /* left edge of side menu */
 }
@@ -52,14 +52,19 @@ body::after{bottom:0;height:216px;}
 /* details */
 .list-block::before{content:"details";--gap:70px;left:var(--x);bottom:16px;width:880px;height:172px;}
 
-/* ASCII logo + home link; "lighten" makes the image's black match the page */
+/* ASCII logo + home link: real text, no image, so visitors get it too */
 .header .header-title{
-  visibility:visible;position:fixed!important;z-index:8;left:calc(var(--x) + 19px);top:37px!important;
-  display:block;width:311px!important;height:51px!important;margin:0!important;padding:0!important;
-  overflow:hidden;font-size:0!important;text-indent:0!important;
-  background:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAATcAAAAzCAAAAADXrxBMAAABaUlEQVR42u2aMY7CMBRELcQ19ja5xrbcw9fIUdAegXSRKCnSuduSaraAwj/Ya5uNWKK86awkE/uJYI+/nXPO+askTRdJ0hA3zpKk0f2ubpKk6yBJusSNcDPrCgZ91Wsq1cfd8IU++1f2DCH0WnXjZ9WfxjF35eRrnvenKuc6s6ZuJt5sxpwHYJ6cOe/45TwluMENbnCDG4Ib3NYgk3FHSVLfEphv2wchRLl/zDoPjzebqJ7ai+gaBmO6eW+EghkhH71FPjWJLB/PTIr8h3xaabZoPp1lcuYF5lO4wQ1ubzqtTZKOy69Tvwu7ufuVc/v6WN7zcOA75TtFy8sX8qkJs02ZmnyK0MZy/SzjNqdrc71uxyDfzdKbS2Om7sw6BG5wQ3CDG9zgts1YbBp9tjqciMWJUnJ4wjmuaKeqw6W6szlPHh7PyOedQ86MKI/Wob+ei2ZeQHCDG9zgBjcEN7itZu0bR85sDXcb+gFFNQpD7hS3gQAAAABJRU5ErkJggg==") left center/311px 51px no-repeat,var(--bg)!important;
-  background-blend-mode:lighten!important;
+  visibility:visible!important;position:fixed!important;z-index:8;left:calc(var(--x) + 19px);top:35px!important;
+  display:block!important;width:auto!important;height:55px!important;margin:0!important;padding:0!important;
+  overflow:hidden;font-size:0!important;text-indent:0!important;text-align:left!important;background:none!important;
 }
+.header .header-title::before{
+  content:" _____     _____     _           __    _     _   \A |     |_ _|  _  |___|_|_____ ___|  |  |_|___| |_ \A | | | | | |     |   | |     | -_|  |__| |_ -|  _|\A |_|_|_|_  |__|__|_|_|_|_|_|_|___|_____|_|___|_|  \A       |___|                                      ";
+  display:block!important;position:static!important;opacity:1!important;visibility:visible!important;
+  white-space:pre;font:400 10.5px/11px "Geist Mono",ui-monospace,Consolas,monospace;letter-spacing:0;color:var(--text);
+}
+.header .header-title::after{content:none!important;}
+body:is(.manga,[data-work="manga"]) .header .header-title::before{content:" _____     _____                 __    _     _   \A |     |_ _|     |___ ___ ___ ___|  |  |_|___| |_ \A | | | | | | | | | .'|   | . | .'|  |__| |_ -|  _|\A |_|_|_|_  |_|_|_|__,|_|_|_  |__,|_____|_|___|_|  \A       |___|             |___|                    ";}
 .header .header-title:hover{filter:brightness(1.4);}
 
 /* stats, always visible */
@@ -213,7 +218,7 @@ body::after{bottom:0;height:216px;}
 @keyframes pulse{0%,100%{box-shadow:0 0 2px var(--dot);opacity:.55;}50%{box-shadow:0 0 9px 2px var(--dot);opacity:1;}}
 
 .list-table .list-table-data .data.score{display:block;flex:none;width:36px!important;order:5;margin-left:auto;text-align:right;}
-.data.score .score-label{background:none!important;color:var(--hi)!important;padding:0;font-size:12px;}
+.data.score .score-label{background:none!important;color:var(--text)!important;padding:0;font-size:12px;}
 .list-table .list-table-data .data.progress{display:block;flex:none;width:92px!important;order:6;text-align:right;color:var(--dim);white-space:nowrap;}
 /* manga: chapters and volumes */
 .list-table .list-table-data :is(.chapter,.volume).data{display:block;flex:none;order:6;width:102px!important;text-align:right;color:var(--dim);white-space:nowrap;}
@@ -315,11 +320,15 @@ body:is(.manga,[data-work="manga"]) .list-table .list-table-data .data.airing-st
 }
 .list-status-title .stats a:not(:first-child):hover{border-color:var(--dim);}
 .list-status-title .stats a:not(:first-child) > *{display:none!important;}
-.list-status-title .stats a:not(:first-child)::before{content:""!important;width:14px;height:14px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27hsl%280%2C0%25%2C0%25%29%27%20stroke-width%3D%272.2%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M3%204h18l-7%208v8l-4-2v-6z%27/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27hsl%280%2C0%25%2C0%25%29%27%20stroke-width%3D%272.2%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M3%204h18l-7%208v8l-4-2v-6z%27/%3E%3C/svg%3E") center/contain no-repeat;}
+.list-status-title .stats a:not(:first-child)::before{
+  content:""!important;display:block!important;position:static!important;opacity:1!important;visibility:visible!important;
+  width:14px!important;height:14px!important;margin:0!important;background:currentColor!important;-webkit-mask:none!important;mask:none!important;
+  clip-path:polygon(0 4%,100% 4%,62% 50%,62% 100%,38% 84%,38% 50%);
+}
 .list-table{margin:0!important;}
 
 /* titles 10% dimmer */
-.list-table .list-table-data .data.title > a:first-of-type{color:hsl(0, 0%, 71%)!important;}
+.list-table .list-table-data .data.title > a:first-of-type{color:var(--text))!important;}
 .list-table .list-table-data .data.title > a:first-of-type:hover{color:var(--hi)!important;}
 
 /* settings links open under the gear, clear of the filter button */
@@ -341,7 +350,7 @@ body:is(.manga,[data-work="manga"]) .list-table .list-table-data .data.airing-st
 .list-table .list-table-header::before{content:"sort \25BE";display:block;grid-column:1/-1;line-height:30px;text-align:center;color:var(--text);cursor:pointer;}
 .list-table .list-table-header .header-title{display:none!important;}
 .list-table .list-table-header .header-title:has(a.sort){display:block!important;width:auto!important;height:auto!important;min-width:0;margin:0!important;padding:0!important;border:0!important;background:none!important;text-align:left!important;}
-.list-table .list-table-header:hover{width:208px;max-height:min(320px, calc(100vh - 426px));overflow-y:auto;border-color:var(--dim);}
+.list-table .list-table-header:hover{width:208px;max-height:min(320px, calc(100vh - 426px));overflow-y:auto;border-color:var(--line);}
 .list-table .list-table-header .header-title a.sort{display:block;font-weight:400;padding:0 8px;font-size:10px;line-height:22px;white-space:nowrap;overflow:hidden;color:var(--text)!important;}
 .list-table .list-table-header .header-title a.sort:hover{background:var(--line);color:var(--hi)!important;}
 /* settings links may cover the sort button while open */
@@ -354,5 +363,48 @@ body a,.list-table .list-table-header::before,.status-menu .status-button,.statu
 .header .header-title{transition:filter var(--speed)!important;}
 .list-table .list-table-header{transition:max-height var(--speed) ease,width var(--speed) ease,border-color var(--speed)!important;}
 
-/* filter popup stays on top */
-#advanced-options{position:fixed!important;top:0;z-index:100;background:hsl(0, 0%, 11%)!important;color:var(--text);}
+/* ---------- filter popup ---------- */
+#advanced-options,#fancybox-overlay{
+  --rail:var(--cur);--panel:hsl(0, 0%, 10%);--panel-2:hsl(0, 0%, 13%);--muted:var(--dim);--darkgrey:hsl(0, 0%, 4%);
+  --px:"Geist Mono",ui-monospace,Consolas,monospace;
+}
+html body #fancybox-overlay{position:fixed!important;inset:0!important;width:auto!important;height:auto!important;z-index:1100;background:#03040a!important;opacity:.78!important;backdrop-filter:blur(3px)}
+html body #fancybox-wrap{position:fixed!important;top:0!important;left:0!important;margin:0!important;z-index:1101;width:auto!important;height:auto!important;padding:0!important}
+html body #fancybox-outer{padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+html body #fancybox-outer .fancy-bg,html body #fancybox-outer > #fancybox-close{display:none!important}
+html body #fancybox-content{width:auto!important;height:auto!important;border:0!important}
+html body #advanced-options{position:fixed!important;inset:0;margin:auto!important;z-index:1101;box-sizing:border-box;width:704px!important;height:fit-content!important;padding:18px 72px 24px;text-align:left;color:var(--text);background:var(--panel)!important;border:1px solid var(--line)!important;border-radius:0;clip-path:none!important;box-shadow:0 14px 40px rgba(0,0,0,.65);font-family:var(--px)}
+html body #advanced-options::before{content:"";position:absolute;top:-1px;left:-1px;right:-1px;height:2px;background:linear-gradient(90deg,var(--rail),color-mix(in srgb,var(--rail) 25%,transparent))}
+html body #advanced-options .advanced-options-header{margin:0;padding:0!important;height:36px;border:0!important;color:var(--text);font:700 16px/36px var(--px);letter-spacing:2px;text-transform:uppercase}
+html body #advanced-options .advanced-options-header .description{display:none}
+html body #advanced-options .sort{margin-top:24px}
+html body #advanced-options .filter-widget,html body #advanced-options .sort-widget{display:flex;align-items:center;margin:0;padding:6px 0 6px 12px!important}
+html body #advanced-options .widget-header{flex:0 0 96px;margin:0;padding:0;color:var(--text);font:700 13px/24px var(--px)!important}
+html body #advanced-options .filter-widget .text{display:none!important}
+html body #advanced-options input[type="text"],html body #advanced-options select{box-sizing:border-box;height:24px!important;margin:0;padding:0 6px;color:var(--text)!important;background-color:var(--panel-2)!important;border:1px solid var(--line)!important;border-radius:0!important;font:600 13px var(--px)!important;color-scheme:dark;appearance:auto}
+html body #advanced-options input[type="text"]:focus,html body #advanced-options select:focus{border-color:var(--rail)!important;outline:none}
+html body #advanced-options select:disabled{opacity:.45}
+html body #advanced-options .title input{width:350px}
+html body #advanced-options .airing-status select,html body #advanced-options .producer select,html body #advanced-options .magazine select{width:263px!important}
+html body #advanced-options :is(.aired-date,.published-date) select{width:57px}
+html body #advanced-options :is(.aired-date,.published-date) select.year{width:66px}
+html body #advanced-options :is(.aired-date,.published-date) select.day + .text + select{margin-left:10px}
+html body #advanced-options .aired-season select.year{width:90px;margin-right:10px}
+html body #advanced-options .aired-season select.season{width:163px}
+
+/* sort row */
+html body #advanced-options .sort-widget select{width:149px;margin-right:10px}
+html body #advanced-options .sort-widget input[type="radio"]{display:none}
+html body #advanced-options .sort-widget input[type="radio"] + label{box-sizing:border-box;width:52px;height:24px;margin:0;padding:0;text-align:center;cursor:pointer;color:var(--muted)!important;background:var(--panel-2)!important;border:1px solid var(--line)!important;border-radius:0!important;font:700 12px/22px var(--px)!important}
+html body #advanced-options .sort-widget input[type="radio"]:disabled + label{opacity:.45;cursor:default}
+html body #advanced-options .sort-widget input[type="radio"]:not(:disabled) + label:hover{color:var(--rail)!important}
+html body #advanced-options .sort-widget input[type="radio"]:checked:not(:disabled) + label{color:var(--darkgrey)!important;background:var(--rail)!important}
+
+/* apply, clear, close */
+html body #advanced-options .advanced-options-button{display:flex;gap:9px;margin:0;padding:26px 0 0;border:0}
+html body #advanced-options .advanced-options-button a,html body #advanced-options > #fancybox-close{box-sizing:border-box;display:block!important;width:96px;height:32px;margin:0;padding:0;text-align:center;color:var(--text)!important;background:var(--panel-2)!important;border:1px solid var(--line)!important;border-radius:0;font:700 14px/30px var(--px)!important}
+html body #advanced-options > #fancybox-close{position:absolute;top:auto;right:72px;bottom:24px}
+html body #advanced-options > #fancybox-close::after{content:"Close"}
+html body #advanced-options .advanced-options-button a::before{content:none}
+html body #advanced-options .advanced-options-button a:hover,html body #advanced-options > #fancybox-close:hover{color:var(--rail)!important;border-color:var(--rail)!important}
+html body #advanced-options .advanced-options-button a.btn-apply{color:var(--darkgrey)!important;background:var(--rail)!important;border-color:var(--rail)!important}
