@@ -1,0 +1,341 @@
+/* ECHOIC LIST design */
+@import url(https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&display=swap);
+
+/* ===== 0 IMAGES ===== */
+:root{
+  --img-bg:url("https://i.imgur.com/WFyUQmh.png");
+  --img-frame-all:url("https://i.imgur.com/VVR26Q5.png");
+  --img-frame-watching:url("https://i.imgur.com/RipatJF.png");
+  --img-frame-completed:url("https://i.imgur.com/v6WSpfG.png");
+  --img-frame-onhold:url("https://i.imgur.com/p4OWOVH.png");
+  --img-frame-dropped:url("https://i.imgur.com/QNnsxOr.png");
+  --img-frame-planned:url("https://i.imgur.com/qrECpXd.png");
+  --img-card-1:url("https://i.imgur.com/Lkaq9XP.png");
+  --img-card-2:url("https://i.imgur.com/MSRgann.png");
+  --img-card-3:url("https://i.imgur.com/JTDUpi3.png");
+  --img-card-4:url("https://i.imgur.com/TeOs275.png");
+  --img-card-5:url("https://i.imgur.com/vqqkpA8.png");
+  --img-card-6:url("https://i.imgur.com/gHfudGv.png");
+}
+
+/* ===== 1 BASE ===== */
+:root{
+  --bg:#161418; --panel:#1d1a27; --line:#4a3d5c; --edge:#35304a; --all:#91a8c6; --watch:#7f9cf0; --done:#5fc280; --hold:#dcb366; --drop:#e26049; --plan:#ae8ee0;
+  --blue:#7f8fd0; --text:#d5cedd; --dim:#7d6c92; --card:#d8d3de; --ink:#231e2b; --px:'Chakra Petch',sans-serif;
+  --w:min(720px,calc(100% - 520px));   /* list width */
+  --cx:max(16px,calc(100vw / var(--z,1) - 1260px)); /* card left edge */
+  --cy:max(260px,calc(50vh / var(--z,1) - 60px));   /* card top edge */
+}
+a,
+a:link,
+a:visited,
+a:hover,
+a:active {
+  text-decoration: none !important;}
+
+body.ownlist{min-width:0!important;overflow-x:hidden;color:var(--text);counter-reset:entry;background:repeating-linear-gradient(90deg,#ffffff05 0 1px,transparent 1px 48px),var(--bg)!important}
+body.ownlist,#list-container *:not(i):not([class*="fa-"]){font-family:var(--px)!important}
+html{zoom:var(--z,1)}
+@media(min-width:1800px){:root{--z:1.5}}
+@media(min-width:2400px){:root{--z:2}}
+body.ownlist::after{content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;background:repeating-linear-gradient(transparent 0 2px,#ffffff0b 2px 3px,#0000002e 3px 4px)}
+body.ownlist::before{content:"";position:fixed;left:0;top:0;width:calc(100vw / var(--z,1));aspect-ratio:16/9;background:var(--img-bg) left top/100% 100% no-repeat;pointer-events:none}
+.cover-block,.header,#footer-block,.footer-block,footer,.malicon, .icon-watch2 {display:none!important}
+
+/* page accent follows the open category */
+body.ownlist{--acc:var(--all);--frame:var(--img-frame-all)}
+body[data-query*='"status":1']{--acc:var(--watch);--frame:var(--img-frame-watching)}
+body[data-query*='"status":2']{--acc:var(--done);--frame:var(--img-frame-completed)}
+body[data-query*='"status":3']{--acc:var(--hold);--frame:var(--img-frame-onhold)}
+body[data-query*='"status":4']{--acc:var(--drop);--frame:var(--img-frame-dropped)}
+body[data-query*='"status":6']{--acc:var(--plan);--frame:var(--img-frame-planned)}
+
+/* ===== 2 LAYOUT ===== */
+.list-container,#list-container,#list-container :is(.list-block,.list-unit,.list-table),#list-container .list-table>tbody{background:none!important;box-shadow:none!important;border:0!important}
+#list-container{width:100%!important;max-width:none!important;padding-left:0!important;padding-right:0!important}
+#list-container :is(.status-menu-container,.list-block){width:var(--w)!important;min-width:0!important;height:auto!important;margin:10px 20px 10px auto!important}
+#list-container .status-menu-container{position:relative!important;top:0;box-sizing:border-box;padding:16px 52px 0 0!important;background:none!important;box-shadow:none!important;border:0!important}
+#list-container :is(.list-unit,.list-table){display:block;position:static!important;width:100%!important;margin:0!important}
+#list-container .list-unit::before{content:"ECHOIC NOTION  //  动画数据终端";white-space:pre;position:fixed;left:calc(100% - 40px - var(--w));top:290px;writing-mode:vertical-rl;font-size:11px;letter-spacing:3px;color:var(--dim)}
+#list-container .list-table>tbody{display:block;position:static!important;width:100%!important}
+
+#list-container .list-block{margin-bottom:44px!important;position:relative!important;box-sizing:border-box;padding:10px!important}
+#list-container .list-block::before,#list-container .list-block::after{content:"";position:absolute;z-index:-1;inset:0;background:color-mix(in srgb,var(--acc) 45%,var(--line));clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,26px 100%,0 calc(100% - 26px))}
+#list-container .list-block::after{inset:2px;background:#19171f;clip-path:polygon(0 0,calc(100% - 25px) 0,100% 25px,100% 100%,25px 100%,0 calc(100% - 25px))}
+
+/* sci-fi frame around the list side */
+#list-container::after{content:"";position:fixed;z-index:80;pointer-events:none;inset:0 0 0 calc(100% - var(--w) - 82px);box-sizing:border-box;border:40px solid transparent;border-image:var(--frame) 120 stretch}
+#list-container::before{content:"ARCHIVE WINDOW";position:fixed;z-index:81;top:0;right:calc(20px + var(--w) / 2);transform:translateX(50%);padding:0 26px 1px;font:10px/13px var(--px);letter-spacing:3px;color:var(--ink);background:var(--acc);clip-path:polygon(0 0,100% 0,calc(100% - 12px) 100%,12px 100%);pointer-events:none}
+
+/* ===== 3 STATUS TABS ===== */
+#list-container .status-menu-wrap{width:100%!important;margin:0!important}
+#list-container .status-menu{display:flex!important;gap:6px;width:100%!important;padding:0!important;background:none!important}
+#list-container li.status-menu{flex:1 1 0!important;min-width:0!important;width:auto!important;margin:0!important}
+#list-container a.status-button{--c:var(--all);display:flex!important;flex-direction:column;gap:5px;position:relative;box-sizing:border-box;min-width:0;overflow:hidden;width:100%!important;height:auto!important;padding:6px 6px 26px!important;font-size:0!important;color:var(--text)!important;border:2px solid #3b3550!important;background:repeating-linear-gradient(90deg,var(--c) 0 4px,transparent 4px 7px) center bottom 7px/var(--ticks,90px) 9px no-repeat,#1b1924!important}
+#list-container a.status-button:is(.on,:hover){border-color:var(--c)!important;box-shadow:0 0 12px color-mix(in srgb,var(--c) 35%,transparent)}
+#list-container a.status-button::before{white-space:pre;font:600 clamp(12px,1.7vw,17px)/1.45 var(--px);color:var(--text);border-bottom:2px solid var(--c)}
+#list-container a.status-button::after{display:block!important;position:static!important;width:auto!important;height:auto!important;opacity:1!important;white-space:pre;border:0;padding:3px 0;font:500 11px/1.6 var(--px);color:var(--c);background:#2d2739}
+#list-container a.all_anime::before{content:"ALL\A全部番剧"}      #list-container a.all_anime::after{content:"ENTRY\A ALL"}
+#list-container a.watching::before{content:"CUR\A正在观看"}       #list-container a.watching::after{content:"ENTRY\A WATCHING"}
+#list-container a.completed::before{content:"CMP\A已经看完"}      #list-container a.completed::after{content:"ENTRY\A COMPLETED"}
+#list-container a.onhold::before{content:"HLD\A暂时搁置"}         #list-container a.onhold::after{content:"ENTRY\A PAUSED"}
+#list-container a.dropped::before{content:"DRP\A已经弃番"}        #list-container a.dropped::after{content:"ENTRY\A DROPPED"}
+#list-container a.plantowatch::before{content:"PTW\A计划观看"}    #list-container a.plantowatch::after{content:"ENTRY\A PLANNED"}
+#list-container a.reading::before{content:"CUR\A正在阅读"}        #list-container a.reading::after{content:"ENTRY\A READING"}
+#list-container a.plantoread::before{content:"PTR\A计划阅读"}     #list-container a.plantoread::after{content:"ENTRY\A PLANNED"}
+
+#list-container a.status-button:is(.watching,.reading){--c:var(--watch);--ticks:31px}
+#list-container a.status-button.completed{--c:var(--done);--ticks:58px}
+#list-container a.status-button.onhold{--c:var(--hold);--ticks:11px}
+#list-container a.status-button.dropped{--c:var(--drop);--ticks:18px}
+#list-container a.status-button:is(.plantowatch,.plantoread){--c:var(--plan);--ticks:45px}
+
+/* ===== 4 TOOLBAR: search, filter, sort, stats ===== */
+#list-container .status-menu-container .search-container,
+#list-container .list-status-title .stats a,
+#list-container .list-table>tbody:first-of-type{display:block!important;position:absolute!important;box-sizing:border-box;width:44px!important;height:31px!important;margin:0!important;padding:0!important;background:var(--panel)!important;border:1px solid var(--line)!important}
+
+#list-container .search-container #search-button,#list-container .list-status-title .stats a{display:flex!important;align-items:center;justify-content:center;height:29px!important}
+#list-container :is(#search-button,.list-status-title .stats a) *{position:static!important;display:block;width:auto!important;height:auto!important;margin:0!important;padding:0!important;line-height:1!important;font-size:15px!important;transform:none!important}
+#list-container .list-table>tbody:first-of-type{min-height:31px;transform:none!important}
+
+#list-container .search-container #search-button{position:absolute!important;inset:0;width:100%!important;margin:0!important;padding:0!important;color:var(--acc)!important}
+#list-container .list-status-title .stats a *{color:var(--acc)}
+
+/* search */
+#list-container .status-menu-container .search-container{top:16px!important;right:-2px!important;z-index:60}
+#list-container #search-box{display:block!important;position:absolute!important;right:100%;top:-1px;width:0!important;height:31px;margin:0!important;overflow:hidden;opacity:1!important;background:var(--panel)!important}
+#list-container .search-container:is(:hover,:focus-within) #search-box{width:230px!important;border-bottom:2px solid var(--acc);border-left:5px solid var(--acc);clip-path:polygon(10px 0,100% 0,100% 100%,0 100%,0 10px)}
+#list-container #search-box input{width:100%!important;height:29px;box-sizing:border-box;padding:0 10px;opacity:1!important;background:repeating-linear-gradient(90deg,#ffffff08 0 1px,transparent 1px 8px)!important;border:0!important;box-shadow:none!important;outline:0!important;color:var(--text)!important;letter-spacing:1px;text-transform:uppercase}
+
+/* filter and stats (the old blue header is collapsed to hold them) */
+#list-container :is(.list-status-title,.list-status-title .stats){display:block!important;position:static!important;width:0!important;height:0!important;margin:0!important;padding:0!important;border:0!important;background:none!important}
+#list-container .list-status-title .text{display:none!important}
+#list-container .list-status-title .stats a{right:-2px;z-index:40;height:31px!important;font-size:0!important;color:var(--text)!important}
+#list-container .list-status-title .stats a:last-of-type{top:-113px}
+#list-container .list-status-title .stats a:first-of-type{top:-43px}
+#list-container .list-stats{width:100%!important;max-width:100%!important;height:auto!important;box-sizing:border-box;margin:6px 0!important;padding:6px 10px!important;line-height:1.7!important;text-align:center;color:var(--text);background:linear-gradient(225deg,transparent 12px,var(--acc) 12px 14px,var(--panel) 14px)!important;border:1px solid var(--line)!important;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%)}
+#list-container :is(.list-stats,.list-stats *){white-space:normal!important}
+
+/* sort: hover the icon to open the column headers */
+#list-container .list-table>tbody:first-of-type{top:-78px!important;right:-2px;left:auto!important;z-index:70;overflow:visible!important}
+#list-container .list-table>tbody:first-of-type::before{content:"⇅";display:block;text-align:center;font-size:18px;line-height:29px;color:var(--acc)}
+#list-container tr.list-table-header{display:none!important;position:absolute;right:100%;top:-1px;width:160px!important;flex-direction:column;padding:0 0 4px!important;background:linear-gradient(225deg,transparent 12px,var(--acc) 12px 14px,var(--panel) 14px)!important;border:1px solid var(--line);border-left:5px solid var(--acc);clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%)}
+#list-container tr.list-table-header::before{content:"SORT BY // 排序";padding:6px 12px;font-size:10px;letter-spacing:2px;color:var(--acc);border-bottom:1px solid var(--edge)}
+#list-container tbody:first-of-type:hover tr.list-table-header{display:flex!important}
+#list-container .list-table-header>th{display:block!important;width:auto!important;height:auto!important;padding:4px 12px!important;border:0!important;background:none!important;text-align:left!important;font-size:12px!important;text-transform:uppercase;letter-spacing:1px}
+#list-container .list-table-header>th:hover{background:color-mix(in srgb,var(--acc) 22%,transparent)!important}
+#list-container .list-table-header>th:is(.status,.number,.image){display:none!important}
+#list-container .list-table-header :is(.header-title,a){color:#a99bbd!important}
+
+/* ===== 5 ROWS ===== */
+#list-container tr.list-table-data{display:grid!important;grid-template-columns:auto auto auto auto 1fr 52px;column-gap:8px;row-gap:3px;align-items:center;position:relative;box-sizing:border-box;width:100%!important;height:auto!important;padding:9px 14px 11px!important;
+  background:
+    repeating-linear-gradient(90deg,transparent 0 9px,var(--panel) 9px 11px) left 14px bottom 4px/calc(100% - 28px) 3px no-repeat,
+    linear-gradient(90deg,var(--acc) var(--fill,72%),color-mix(in srgb,var(--acc) 35%,transparent) var(--fill,72%)) left 14px bottom 4px/calc(100% - 28px) 3px no-repeat,
+    repeating-linear-gradient(90deg,#ffffff30 0 1px,transparent 1px 4px) right 78px top 7px/46px 6px no-repeat,
+    linear-gradient(var(--rl,color-mix(in srgb,var(--acc) 40%,var(--edge))),var(--rl,color-mix(in srgb,var(--acc) 40%,var(--edge)))) left top/calc(100% - 18px) 1px no-repeat,
+    linear-gradient(var(--rl,color-mix(in srgb,var(--acc) 40%,var(--edge))),var(--rl,color-mix(in srgb,var(--acc) 40%,var(--edge)))) right bottom/1px calc(100% - 18px) no-repeat,
+    linear-gradient(var(--rl,color-mix(in srgb,var(--acc) 40%,var(--edge))),var(--rl,color-mix(in srgb,var(--acc) 40%,var(--edge)))) left bottom/100% 1px no-repeat,
+    linear-gradient(var(--rl,color-mix(in srgb,var(--acc) 40%,var(--edge))),var(--rl,color-mix(in srgb,var(--acc) 40%,var(--edge)))) left top/var(--sw,5px) 100% no-repeat,
+    linear-gradient(90deg,var(--wash,transparent),transparent 60%),
+    linear-gradient(225deg,transparent 12.7px,var(--rl,color-mix(in srgb,var(--acc) 40%,var(--edge))) 12.7px 14px,var(--panel) 14px)!important}
+#list-container tr.list-table-data:hover{--rl:var(--acc);--wash:color-mix(in srgb,var(--acc) 20%,transparent)}
+#list-container tr.list-table-data::after{content:"NO." counter(entry,decimal-leading-zero) " · 记录";position:absolute;right:78px;bottom:11px;font-size:10px;letter-spacing:2px;color:var(--dim);pointer-events:none}
+#list-container tr.list-table-data:hover::after{content:"NO." counter(entry,decimal-leading-zero) " · 选中";color:var(--acc)}
+#list-container .list-table-data>td{display:none;width:auto!important;height:auto!important;min-width:0!important;margin:0!important;padding:0!important;border:0!important;background:none;text-align:left!important}
+
+#list-container .list-table>tbody.list-item{counter-increment:entry;position:relative!important;margin:0 0 7px!important}
+
+#list-container .list-item:hover .title .link{color:#fff!important}
+
+#list-container tbody.list-item:nth-of-type(6n+1){--fill:72%;--lit:26px;--bc:var(--img-card-1)}
+#list-container tbody.list-item:nth-of-type(6n+2){--fill:38%;--lit:13px;--bc:var(--img-card-2)}
+#list-container tbody.list-item:nth-of-type(6n+3){--fill:91%;--lit:39px;--bc:var(--img-card-3)}
+#list-container tbody.list-item:nth-of-type(6n+4){--fill:55%;--lit:25px;--bc:var(--img-card-4)}
+#list-container tbody.list-item:nth-of-type(6n+5){--fill:35%;--lit:22px;--bc:var(--img-card-5)}
+#list-container tbody.list-item:nth-of-type(6n+6){--fill:63%;--lit:23px;--bc:var(--img-card-6)}
+
+/* title */
+#list-container .list-table-data>td.title{display:block;grid-area:1/1/2/6;font:17px/1.35 var(--px)}
+#list-container .title .link{color:#ece7f2!important;font-weight:400}
+/* airing status, rewatching and rereading badges */
+#list-container .title :is(.content-status,.rewatching,.rereading){--badge:var(--drop);display:inline-block;margin-left:6px;padding:0 8px 0 6px;vertical-align:1px;font:700 11px/15px var(--px)!important;letter-spacing:1.5px;text-transform:uppercase;color:var(--badge)!important;background:color-mix(in oklch,var(--badge) 12%,transparent);clip-path:polygon(0 0,100% 0,100% calc(100% - 5px),calc(100% - 5px) 100%,0 100%);pointer-events:none}
+#list-container .title :is(.rewatching,.rereading){--badge:var(--plan)}
+#list-container .title :is(.content-status,.rewatching,.rereading)::before{content:"";display:inline-block;width:6px;height:6px;margin-right:5px;vertical-align:1px;border-radius:50%;background:currentColor;box-shadow:0 0 6px currentColor;animation:signal-pulse 1.6s ease-in-out infinite}
+@keyframes signal-pulse{50%{opacity:.25}}
+#list-container .add-edit-more{display:inline-flex;gap:5px;vertical-align:middle;position:static!important;margin-left:10px;font-size:0!important;opacity:0}
+#list-container .add-edit-more a{display:block;padding:1px 9px;font:500 11px/16px var(--px);text-transform:uppercase;color:var(--text)!important;border:0!important;box-shadow:none!important;background:color-mix(in srgb,var(--acc) 25%,var(--panel));border-left:3px solid var(--acc)!important;clip-path:polygon(0 0,calc(100% - 6px) 0,100% 6px,100% 100%,0 100%)}
+#list-container .add-edit-more a:hover{background:var(--acc);color:var(--ink)!important}
+#list-container .list-table-data:is(:hover,:focus-within) .add-edit-more{opacity:1}
+
+/* score, MAL score, episodes, type */
+#list-container .list-table-data>td:is(.score,.mal_score,.progress,.chapter,.type){display:flex!important;grid-row:2;gap:7px;align-items:center;height:22px!important;padding:0 8px 0 0!important;white-space:nowrap;font:600 13px var(--px);color:var(--acc)!important;border:1px solid var(--edge)!important;background:#19171f}
+#list-container :is(td.score,td.progress,td.chapter) :is(a,span){color:var(--acc)!important;background-color:transparent!important;font:600 13px var(--px)!important}
+#list-container td:is(.score,.mal_score,.progress,.chapter,.type)::before{align-self:stretch;display:flex;align-items:center;padding:0 7px;font-size:10px;letter-spacing:1px;color:var(--blue);background:#2d2739}
+#list-container td.score::before{content:"SCORE"}
+#list-container td.mal_score::before{content:"MAL"}
+#list-container td.progress::before{content:"EPS"}
+#list-container td.chapter::before{content:"CH"}
+#list-container td.type::before{content:"TYPE"}
+#list-container td.score{grid-column:1}
+#list-container td.mal_score{grid-column:2}
+#list-container td:is(.progress,.chapter){grid-column:3}
+#list-container td.type{grid-column:4}
+
+/* status pips */
+#list-container .list-table-data>td.status{--c:var(--plan);display:block!important;grid-area:1/6/3/7;justify-self:end;width:44px!important;height:32px!important;font-size:0!important;border:2px solid var(--line)!important;
+  background:repeating-linear-gradient(90deg,var(--c) 0 5px,transparent 5px 8px) 1px 5px/var(--lit,29px) 18px no-repeat,repeating-linear-gradient(90deg,color-mix(in srgb,var(--c) 20%,transparent) 0 5px,transparent 5px 8px) 1px 5px/37px 18px no-repeat!important}
+#list-container td.status:is(.watching,.reading){--c:var(--watch)}
+#list-container td.status.completed{--c:var(--done)}
+#list-container td.status.onhold{--c:var(--hold)}
+#list-container td.status.dropped{--c:var(--drop)}
+
+/* notes drawer */
+#list-container .more-info{display:none}
+#list-container .more-info,#list-container .more-info *{border:0!important;box-shadow:none!important}
+#list-container .more-info[style*="table-row"]{display:block!important}
+
+/* ===== 6 ID CARD ===== */
+#list-container .list-table-data::before{content:"MyAnimeList\A ANIME ID CARD";white-space:pre;position:fixed;z-index:100;left:var(--cx);top:var(--cy);box-sizing:border-box;width:440px;height:320px;padding:8px 16px;font:20px/1.1 var(--px);color:var(--ink);border:3px solid #eee9f2;border-radius:6px;opacity:var(--show,0);pointer-events:none;
+  background:
+    var(--bc) left top/434px 314px no-repeat,
+    linear-gradient(var(--ink),var(--ink)) left top 278px/100% 19px no-repeat,
+    linear-gradient(var(--acc),color-mix(in srgb,var(--acc) 40%,var(--ink))) left 8px top 62px/24px 166px no-repeat,
+    var(--card)}
+
+body.manga #list-container .list-table-data::before{content:"MyAnimeList\A MANGA ID CARD"}
+
+/* every card cell (anything that is not a row column or an unused column) */
+#list-container .list-table-data>td.data:where(:not(.status,.number,.title,.score,.type,.progress,.rated,.priority,.days,.started,.finished,.storage,.licensor,.mal_score,.chapter,.volume,.magazine,.retail)){display:block!important;position:fixed!important;z-index:101;overflow:visible;opacity:var(--show,0);pointer-events:none;top:calc(var(--cy) + 62px + var(--n,0px));left:calc(var(--cx) + 44px);width:266px!important;box-sizing:border-box;font:600 12px/13px var(--px);color:var(--ink)!important}
+#list-container td:is(.season,.studio,.genre,.demographic,.tags) a{color:var(--ink)!important}
+#list-container td.tags :is(.edit,textarea){display:none!important}
+
+/* field labels */
+#list-container td:is(.season,.airing-started,.airing-finished,.studio,.genre,.demographic,.tags)::before{position:absolute;left:0;top:0;font:10px/13px var(--px);color:color-mix(in srgb,var(--acc) 45%,var(--ink))}
+#list-container td.season::before{content:"Premiered"}
+#list-container td.airing-started::before{content:"Aired"}
+#list-container td.airing-finished::before{content:"to"}
+#list-container td.studio::before{content:"Studio"}
+#list-container td.genre::before{content:"Genres"}
+#list-container td.demographic::before{content:"Target"}
+#list-container td.tags::before{content:"Tags"}
+#list-container .list-table-data>td.airing-started{width:176px!important}
+#list-container .list-table-data>td.airing-finished{left:calc(var(--cx) + 220px);width:90px!important}
+
+#list-container .list-table-data>td:is(.season,.airing-started,.studio,.genre,.demographic,.tags){padding-left:82px!important}
+#list-container .list-table-data>td.airing-finished{padding-left:18px!important}
+#list-container .list-table-data>td.image{overflow:hidden}
+
+/* cascade: a shown field always keeps one line; long lists reserve more (counted by items) */
+#list-container tr:has(>.season){--a:20px}
+#list-container tr:has(>.airing-started,>.airing-finished){--b:20px}
+#list-container tr:has(>.studio){--c:20px}
+#list-container tr:has(>.genre){--d:20px}
+#list-container tr:has(>.demographic){--e:20px}
+#list-container tr:has(>.studio span:nth-of-type(3)){--c:33px}
+#list-container tr:has(>.genre span:nth-of-type(4)){--d:33px}
+#list-container tr:has(>.genre span:nth-of-type(7)){--d:46px}
+#list-container .list-table-data>td:is(.airing-started,.airing-finished){--n:calc(var(--a,0px))}
+#list-container .list-table-data>td.studio{--n:calc(var(--a,0px) + var(--b,0px))}
+#list-container .list-table-data>td.genre{--n:calc(var(--a,0px) + var(--b,0px) + var(--c,0px))}
+#list-container .list-table-data>td.demographic{--n:calc(var(--a,0px) + var(--b,0px) + var(--c,0px) + var(--d,0px))}
+#list-container .list-table-data>td.tags{--n:calc(var(--a,0px) + var(--b,0px) + var(--c,0px) + var(--d,0px) + var(--e,0px))}
+
+/* manga list: demographics arrive as a second .genre cell */
+#list-container tr:has(>.genre+.genre){--e:20px}
+#list-container .list-table-data>td.genre+td.genre{--n:calc(var(--a,0px) + var(--b,0px) + var(--c,0px) + var(--d,0px))}
+#list-container td.genre+td.genre::before{content:"Target"}
+body.manga #list-container td.airing-started::before{content:"Published"}
+
+/* cover */
+#list-container .list-table-data>td.image{top:calc(var(--cy) + 62px);left:calc(var(--cx) + 322px);width:96px!important;height:142px!important;border:0!important;outline:2px solid var(--ink)}
+#list-container td.image img{width:96px!important;height:142px!important;object-fit:cover;border:0!important}
+#list-container td.image a:is(::before,::after){display:none!important}
+
+@media(min-width:701px){#list-container .list-table-data:hover{--show:1}}
+
+/* ===== 7 SIDE MENU ===== */
+html body .list-menu-float{position:fixed!important;top:26px!important;left:calc(100% - 60px - var(--w))!important;z-index:90;width:34px!important;height:auto!important;margin:0!important;padding:0!important;overflow:visible;background:var(--panel)!important;border:1px solid var(--line)!important;border-radius:0!important}
+html body .list-menu-float .icon-menu{border-radius:0!important;display:block;position:relative!important;width:34px!important;height:29px!important;min-height:0!important;margin:0!important;padding:0!important;color:var(--text)!important;background-color:var(--panel)!important;border-bottom:1px solid var(--edge)!important}
+html body .list-menu-float .icon-menu:hover{background-color:color-mix(in srgb,var(--acc) 22%,var(--panel))!important}
+html body .list-menu-float svg.icon{position:absolute!important;left:50%!important;top:50%!important;width:14px!important;height:14px!important;margin:0!important;transform:translate(-50%,-50%);fill:var(--text)!important;color:var(--text)!important}
+html body .list-menu-float .icon-menu:hover svg.icon{fill:var(--acc)!important;color:var(--acc)!important}
+
+
+html body .list-menu-float .icon-menu.profile{display:none!important}
+html body .list-menu-float .icon-menu .text{display:flex!important;align-items:center;position:absolute!important;top:0!important;right:100%!important;left:auto!important;width:auto!important;height:29px!important;margin:0!important;padding:0 12px!important;white-space:nowrap;font:500 12px var(--px)!important;color:var(--text)!important;background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 30%,var(--panel)),var(--panel))!important;border:0!important;border-right:5px solid var(--acc)!important;clip-path:polygon(10px 0,100% 0,100% 100%,0 100%,0 10px);text-transform:uppercase;letter-spacing:1px;border-radius:0!important;opacity:0!important;visibility:hidden;pointer-events:none;transform:translateX(10px);transition:opacity .18s,transform .18s,visibility .18s}
+html body .list-menu-float .icon-menu:is(:hover,:focus-within) .text{opacity:1!important;visibility:visible;pointer-events:auto;transform:none}
+html body .list-menu-float .icon-menu .text a{position:static!important;display:inline-block;width:auto!important;height:auto!important;margin:0 5px!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;font:500 12px var(--px)!important;color:var(--text)!important}
+html body .list-menu-float .icon-menu .text a:hover{color:var(--acc)!important}
+
+/* ===== 8 SMALL SCREENS ===== */
+@media(max-width:1200px){
+  :root{--w:min(720px,calc(100% - 210px));--cx:calc(100vw - 456px);--cy:calc(100vh - 336px)}
+}
+
+/* ===== 9 FILTERS POPUP ===== */
+body.ownlist{--rail:var(--acc);--panel-2:#2d2739;--muted:var(--dim);--darkgrey:var(--ink)}
+html body.ownlist #fancybox-overlay{position:fixed!important;inset:0!important;width:auto!important;height:auto!important;z-index:1100;background:#03040a!important;opacity:.78!important;backdrop-filter:blur(3px)}
+html body #fancybox-wrap{position:fixed!important;top:0!important;left:0!important;margin:0!important;z-index:1101;width:auto!important;height:auto!important;padding:0!important}
+html body.ownlist #fancybox-outer{padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+html body #fancybox-outer .fancy-bg,html body #fancybox-outer > #fancybox-close{display:none!important}
+html body #fancybox-content{width:auto!important;height:auto!important;border:0!important}
+html body #advanced-options{position:fixed!important;inset:0;margin:auto!important;z-index:1101;box-sizing:border-box;width:704px!important;height:fit-content!important;padding:18px 72px 24px;text-align:left;color:var(--text);background:var(--panel)!important;border:1px solid var(--line)!important;border-radius:0;clip-path:none!important;box-shadow:0 14px 40px rgba(0,0,0,.65);font-family:var(--px)}
+html body #advanced-options::before{content:"";position:absolute;top:-1px;left:-1px;right:-1px;height:2px;background:linear-gradient(90deg,var(--rail),color-mix(in srgb,var(--rail) 25%,transparent))}
+html body #advanced-options .advanced-options-header{margin:0;padding:0!important;height:36px;border:0!important;color:var(--text);font:700 16px/36px var(--px);letter-spacing:2px;text-transform:uppercase}
+html body #advanced-options .advanced-options-header .description{display:none}
+html body #advanced-options .sort{margin-top:24px}
+html body #advanced-options .filter-widget,html body #advanced-options .sort-widget{display:flex;align-items:center;margin:0;padding:6px 0 6px 12px!important}
+html body #advanced-options .widget-header{flex:0 0 96px;margin:0;padding:0;color:var(--text);font:700 13px/24px var(--px)!important}
+html body #advanced-options .filter-widget .text{display:none!important}
+html body #advanced-options input[type="text"],html body #advanced-options select{box-sizing:border-box;height:24px!important;margin:0;padding:0 6px;color:var(--text)!important;background-color:var(--panel-2)!important;border:1px solid var(--line)!important;border-radius:0!important;font:600 13px var(--px)!important;color-scheme:dark;appearance:auto}
+html body #advanced-options input[type="text"]:focus,html body #advanced-options select:focus{border-color:var(--rail)!important;outline:none}
+html body #advanced-options select:disabled{opacity:.45}
+html body #advanced-options .title input{width:350px}
+html body #advanced-options .airing-status select,html body #advanced-options .producer select,html body #advanced-options .magazine select{width:263px!important}
+html body #advanced-options :is(.aired-date,.published-date) select{width:57px}
+html body #advanced-options :is(.aired-date,.published-date) select.year{width:66px}
+html body #advanced-options :is(.aired-date,.published-date) select.day + .text + select{margin-left:10px}
+html body #advanced-options .aired-season select.year{width:90px;margin-right:10px}
+html body #advanced-options .aired-season select.season{width:163px}
+
+/* sort row */
+html body #advanced-options .sort-widget select{width:149px;margin-right:10px}
+html body #advanced-options .sort-widget input[type="radio"]{display:none}
+html body #advanced-options .sort-widget input[type="radio"] + label{box-sizing:border-box;width:52px;height:24px;margin:0;padding:0;text-align:center;cursor:pointer;color:var(--muted)!important;background:var(--panel-2)!important;border:1px solid var(--line)!important;border-radius:0!important;font:700 12px/22px var(--px)!important}
+html body #advanced-options .sort-widget input[type="radio"]:disabled + label{opacity:.45;cursor:default}
+html body #advanced-options .sort-widget input[type="radio"]:not(:disabled) + label:hover{color:var(--rail)!important}
+html body #advanced-options .sort-widget input[type="radio"]:checked:not(:disabled) + label{color:var(--darkgrey)!important;background:var(--rail)!important}
+
+/* apply, clear, close */
+html body #advanced-options .advanced-options-button{display:flex;gap:9px;margin:0;padding:26px 0 0;border:0}
+html body #advanced-options .advanced-options-button a,html body #advanced-options > #fancybox-close{box-sizing:border-box;display:block!important;width:96px;height:32px;margin:0;padding:0;text-align:center;color:var(--text)!important;background:var(--panel-2)!important;border:1px solid var(--line)!important;border-radius:0;font:700 14px/30px var(--px)!important}
+html body #advanced-options > #fancybox-close{position:absolute;top:auto;right:72px;bottom:24px}
+html body #advanced-options > #fancybox-close::after{content:"Close"}
+html body #advanced-options .advanced-options-button a::before{content:none}
+html body #advanced-options .advanced-options-button a:hover,html body #advanced-options > #fancybox-close:hover{color:var(--rail)!important;border-color:var(--rail)!important}
+html body #advanced-options .advanced-options-button a.btn-apply{color:var(--darkgrey)!important;background:var(--rail)!important;border-color:var(--rail)!important}
+
+/* Notes */
+.notes .edit {
+  display: none
+}
+.notes .text:empty:after {
+  content: "\f044";
+  font: 11px fontawesome;
+  color: var(--muted);
+  cursor: pointer;
+}
+.notes .text:not(:empty) {
+  color: var(--dim) !important;
+  font: 13px var(--px) !important;
+  font-style: normal;
+}
+.list-table .list-item .notes .text:empty::after {
+  opacity: 0;
+}
+.list-table .list-item:hover .notes .text:empty::after,
+.list-table .list-item:focus-within .notes .text:empty::after {
+  opacity: 1;
+}
