@@ -856,7 +856,7 @@ html body .list-container .list-unit .loading-space {
   margin-left: 6px;
   padding: 0 8px 0 6px;
   vertical-align: 1px;
-  font: 700 13px/15px Rajdhani !important;
+  font: 700 13px/15px Rajdhani, sans-serif !important;
   letter-spacing: 1.5px;
   text-transform: uppercase;
   color: var(--badge) !important;
