@@ -7,9 +7,8 @@
   --panel: #0e101a;
   --panel-2: #141726;
   --line: #23273a;
-  --text: #e8ecf8;
-  --text-2: #C5CBE0;
-  --text-3: #A7AAB8;
+  --text: hsl(225, 53%, 85%);
+  --text-3: hsl(225, 43%, 65%);
   --muted: #7b829e;
   --muted-2: #8e9ab8;
   --cyan: #00eaff;
@@ -18,7 +17,7 @@
   --yellow: #ffe139;
   --green: #9be82f;
   --red: #ff5171;
-  --white: hsl(0, 0%, 75%);
+  --white: hsl(222, 43%, 90%);
   --darkgrey: #041016;
 }
 
@@ -218,7 +217,7 @@ body, html body.ownlist, html body.ownlist[data-work] {
 .list-table .data.title .add-edit-more { display: none; }
 .list-table .list-item:hover .data.title .add-edit-more { display: block; font-size: 11px; }
 
-/* Cover (kept invisible, not removed, so it still loads) */
+/* anime Cover */
 .list-table .list-table-data .data.image {
   display: block !important;
   position: fixed;
@@ -348,7 +347,7 @@ html body .list-container .list-unit, html body .list-container .list-table {
 .header, #footer-block { display: none !important; }
 .malicon, .icon-watch2 { display: none !important; }
 
-/* Small "edit tags" pencil, shown only on hover */
+/* edit tags */
 .list-table .list-item .list-table-data .data.tags a.edit {
   display: inline-block !important;
   width: auto !important;
@@ -396,7 +395,7 @@ html body .list-container .list-unit, html body .list-container .list-table {
 .list-table .data.progress :is(div,span,a) { display: inline; width: auto; margin: 0; padding: 0; font: inherit; }
 .list-table .data.progress::before { content: "Eps: "; }
 
-/* Soft gradient on hover, no outline */
+/* Soft gradient on hover */
 .list-container .list-table .list-item:hover .list-table-data {
   background: linear-gradient(180deg, #0e2231 0%, #111625 65%, #11131f 100%) !important;
   border-color: var(--line);
@@ -497,20 +496,16 @@ html body .list-menu-float .icon-menu.setting .text a.link-style-setting:hover {
 .list-container a:not(.status-button),
 .list-stats a { color: var(--rail) !important; }
 
-/* Entry links (title, edit, more, progress, score): colour of that entry */
-.list-container .list-table .list-item .list-table-data .data a:not(.status-button),
-.list-container .list-table .list-item .list-table-data .data.title a.link { color: var(--st) !important; }
-
 /* Hover */
 .list-container a:not(.status-button):hover,
-.list-container .list-table .list-item .list-table-data .data a:not(.status-button):hover,
-.list-container .list-table .list-item .list-table-data .data.title a.link:hover { color: var(--white) !important; }
+.list-container .list-table .list-item .list-table-data .data a:not(.status-button):hover { color: var(--white) !important; }
 
-/* Anime titles: var(--white) */
-.list-container .list-table .list-item .list-table-data .data.title a.link { color: var(--white) !important; }
+/* Anime titles */
+.list-container .list-table .list-item .list-table-data .data.title a.link { color: var(--text) !important; }
+.list-container .list-table .list-item .list-table-data .data a:not(.status-button),
 .list-container .list-table .list-item .list-table-data .data.title a.link:hover { color: var(--st) !important; }
 
-/* Status tabs: segmented buttons with cut corners */
+/* Status tabs */
 html body .status-menu-container .status-menu a.status-button {
   display: inline-block;
   top: 8px;
@@ -522,13 +517,13 @@ html body .status-menu-container .status-menu a.status-button {
   vertical-align: middle;
   border: 1px solid var(--line);
   background: var(--bg) !important;
-  color: var(--muted-2) !important;
+  color: var(--muted) !important;
   font: 700 13px/34px "JetBrains Mono", monospace !important;
   opacity: 1;
 }
 html body .status-menu-container .status-menu a.status-button:hover {
   background: linear-gradient(180deg, #0e2231 0%, #111625 65%, #11131f 100%) !important;
-  color: var(--white) !important;
+  color: var(--muted-2) !important;
 }
 
 /* Cut top-left of the first and bottom-right of the last */
@@ -637,7 +632,7 @@ html body .status-menu-container .search-container #search-box {
   top: 6px !important;
 }
 #search-button { transition: color .25s ease-in-out; }
-#search-button:hover { color: var(--text-2) !important; }
+#search-button:hover { color: var(--muted-2) !important; }
 
 /* Advanced options / filters popup */
 html body.ownlist #fancybox-overlay{position:fixed!important;inset:0!important;width:auto!important;height:auto!important;z-index:1100;background:#03040a!important;opacity:.78!important;backdrop-filter:blur(3px)}
