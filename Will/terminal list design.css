@@ -199,7 +199,7 @@ html body .status-menu-container .search-container #search-box input {
 .list-table{display:block;width:612px!important;border:0!important;background:none!important;}
 .list-table .list-item{display:block;width:100%;background:none!important;}
 .list-table .list-item .list-table-data{position:relative;display:flex;align-items:center;height:26px;background:none;}
-.list-table .list-table-data .title .link {color: var(--text) !important;}
+.list-table .list-table-data .title .link {color: var(--text) !important;font: 400 13px Geist Mono !important;}
 .list-table .list-item:hover .title a {color: var(--hi) !important}
 .list-table .list-table-data:hover .data.title .link:hover {color: var(--hi) !important;}
 .list-table .list-item:hover .list-table-data{background:var(--rh);}
