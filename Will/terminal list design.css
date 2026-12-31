@@ -3,7 +3,7 @@
 
 :root{
   --bg:hsl(0, 0%, 8%); --line:hsl(0, 0%, 17%); --dim:hsl(0, 0%, 47%); --text:hsl(0, 0%, 70%); --hi:hsl(0, 0%, 90%); --rh: hsl(0, 0%, 13%); --speed:.2s; --on:hsl(100, 46%, 39%);
-  --all:hsl(217, 12%, 79%); --cur:hsl(124, 55%, 60%); --done:hsl(217, 100%, 68%); --hold:hsl(43, 85%, 62%); --drop:hsl(3, 100%, 70%); --plan:hsl(255, 92%, 76%); --dot:hsl(185, 100%, 68%);
+  --all:hsl(217, 12%, 79%); --cur:hsl(217, 100%, 68%); --done:hsl(124, 55%, 60%); --hold:hsl(43, 85%, 62%); --drop:hsl(3, 100%, 70%); --plan:hsl(255, 92%, 76%); --dot:hsl(185, 100%, 68%);
   --max-h:720px; /* tallest the layout gets; change this to resize the list */
   --z:1; /* screen scale, raised below */
   --vw:calc(100vw / var(--z)); --vh:calc(100vh / var(--z)); /* screen size before scaling */
@@ -234,10 +234,10 @@ html body .status-menu-container .search-container #search-box input {
 }
 .list-table .data.title .add-edit-more .edit a,.list-table .data.tags .edit{display:flex;}
 .list-table .data.title .add-edit-more .edit a::after,.list-table .data.tags .edit::after,.list-table .data.title .notes .edit::after{content:none!important;}
-.list-table .data.title .add-edit-more .edit a::before,.list-table .data.tags .edit::before,.list-table .data.title .notes .edit::before{content:""!important;width:13px;height:13px;margin:0!important;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat;}
-.list-table .data.title .add-edit-more .edit a{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27hsl%280%2C0%25%2C0%25%29%27%20stroke-width%3D%272.2%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M4%2020l4-1L20%207l-3-3L5%2016z%27/%3E%3C/svg%3E");}
-.list-table .data.tags .edit{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27hsl%280%2C0%25%2C0%25%29%27%20stroke-width%3D%272.2%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M3%203h8l10%2010-8%208L3%2011z%27/%3E%3Cpath%20d%3D%27M7.5%207.5h.01%27/%3E%3C/svg%3E");}
-.list-table .data.title .notes .edit{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27hsl%280%2C0%25%2C0%25%29%27%20stroke-width%3D%272.2%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M5%203h14v18H5z%27/%3E%3Cpath%20d%3D%27M9%208h6M9%2012h6M9%2016h3%27/%3E%3C/svg%3E");}
+.list-table .data.title .add-edit-more .edit a::before,.list-table .data.tags .edit::before,.list-table .data.title .notes .edit::before{width:13px;height:13px;margin:0!important;background:none!important;font:900 13px/13px "Font Awesome 6 Pro"!important;text-align:center;}
+.list-table .data.title .add-edit-more .edit a::before{content:"\f303"!important;}
+.list-table .data.tags .edit::before{content:"\f02b"!important;}
+.list-table .data.title .notes .edit::before{content:"\f15c"!important;}
 .list-table .list-item:hover .data.title .add-edit-more .edit a,.list-table .list-item:hover .data.tags .edit,.list-table .list-item:hover .data.title .notes .edit{opacity:1;}
 .list-table .data.title .add-edit-more .edit a:hover,.list-table .data.tags .edit:hover,.list-table .data.title .notes .edit:hover{color:var(--hi)!important;}
 
@@ -351,9 +351,9 @@ body:is(.manga,[data-work="manga"]) .list-table .list-table-data .data.airing-st
 .list-status-title .stats a:not(:first-child):hover{border-color:var(--dim);}
 .list-status-title .stats a:not(:first-child) > *{display:none!important;}
 .list-status-title .stats a:not(:first-child)::before{
-  content:""!important;display:block!important;position:static!important;opacity:1!important;visibility:visible!important;
-  width:14px!important;height:14px!important;margin:0!important;background:currentColor!important;-webkit-mask:none!important;mask:none!important;
-  clip-path:polygon(0 4%,100% 4%,62% 50%,62% 100%,38% 84%,38% 50%);
+  content:"\f0b0"!important;display:block!important;position:static!important;opacity:1!important;visibility:visible!important;
+  width:14px!important;height:14px!important;margin:0!important;background:none!important;-webkit-mask:none!important;mask:none!important;
+  font:900 14px/14px "Font Awesome 6 Pro"!important;text-align:center;
 }
 .list-table{margin:0!important;}
 
