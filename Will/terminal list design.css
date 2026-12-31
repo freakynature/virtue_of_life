@@ -2,7 +2,7 @@
 @\import url("https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap");
 
 :root{
-  --bg:hsl(0, 0%, 8%); --line:hsl(0, 0%, 17%); --dim:hsl(0, 0%, 47%); --text:hsl(0, 0%, 70%); --hi:hsl(0, 0%, 90%); --speed:.2s; --on:hsl(100, 46%, 39%);
+  --bg:hsl(0, 0%, 8%); --line:hsl(0, 0%, 17%); --dim:hsl(0, 0%, 47%); --text:hsl(0, 0%, 70%); --hi:hsl(0, 0%, 90%); --rh: hsl(0, 0%, 13%); --speed:.2s; --on:hsl(100, 46%, 39%);
   --all:hsl(217, 12%, 79%); --cur:hsl(124, 55%, 60%); --done:hsl(217, 100%, 68%); --hold:hsl(43, 85%, 62%); --drop:hsl(3, 100%, 70%); --plan:hsl(255, 92%, 76%); --dot:hsl(185, 100%, 68%);
   --max-h:720px; /* tallest the layout gets; change this to resize the list */
   --z:1; /* screen scale, raised below */
@@ -136,11 +136,15 @@ body:is(.manga,[data-work="manga"]) .header .header-title::before{content:" ____
 .status-menu .search-container #search-box,.status-menu .search-container #search-box input{height:24px!important;margin:0!important;top:0!important;}
 .status-menu .search-container input{
   display:block;box-sizing:border-box;width:100%!important;padding:0 6px!important;background:none!important;border:0!important;
-  color:var(--hi);font-size:11px!important;line-height:24px!important;vertical-align:top;
+  color:var(--dim);font-size:11px!important;line-height:24px!important;vertical-align:top;
 }
 .status-menu .search-container #search-button{position:static!important;display:flex!important;flex:none;align-items:center;justify-content:center;width:24px!important;height:24px!important;margin:0!important;padding:0!important;color:var(--dim);}
 .status-menu .search-container #search-button,.status-menu .search-container #search-button *{font-size:11px!important;line-height:11px!important;}
 .status-menu .search-container #search-button svg{width:11px!important;height:11px!important;}
+html body .status-menu-container .search-container #search-box input {
+  outline: none !important;
+  border: none !important;
+}
 
 /* left side: picture on top, icon-only user menu */
 .list-menu-float{
@@ -195,9 +199,13 @@ body:is(.manga,[data-work="manga"]) .header .header-title::before{content:" ____
 .list-table{display:block;width:612px!important;border:0!important;background:none!important;}
 .list-table .list-item{display:block;width:100%;background:none!important;}
 .list-table .list-item .list-table-data{position:relative;display:flex;align-items:center;height:26px;background:none;}
-.list-table .list-item:hover .list-table-data{background:hsl(0, 0%, 13%);}
+.list-table .list-table-data .title .link {color: var(--text) !important;}
+.list-table .list-item:hover .title a {color: var(--hi) !important}
+.list-table .list-table-data:hover .data.title .link:hover {color: var(--hi) !important;}
+.list-table .list-item:hover .list-table-data{background:var(--rh);}
 .list-table .list-item .more-info{display:none!important;}
 .list-table .list-table-data .data{display:none;box-sizing:border-box;border:0!important;background:none!important;padding:0!important;margin:0;line-height:18px;}
+
 
 /* [ ] marker, colored by status */
 .list-table .list-table-data .data.status{display:block;width:36px!important;font-size:0;color:var(--dim);text-align:left;}
@@ -348,10 +356,6 @@ body:is(.manga,[data-work="manga"]) .list-table .list-table-data .data.airing-st
   clip-path:polygon(0 4%,100% 4%,62% 50%,62% 100%,38% 84%,38% 50%);
 }
 .list-table{margin:0!important;}
-
-/* titles 10% dimmer */
-.list-table .list-table-data .data.title > a:first-of-type{color:var(--text))!important;}
-.list-table .list-table-data .data.title > a:first-of-type:hover{color:var(--hi)!important;}
 
 /* settings links open under the gear, clear of the filter button */
 .list-menu-float .icon-menu.setting .text{left:-37px!important;top:100%!important;}
