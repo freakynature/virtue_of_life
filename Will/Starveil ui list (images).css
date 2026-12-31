@@ -36,8 +36,10 @@ a:active {
 body.ownlist{min-width:0!important;overflow-x:hidden;color:var(--text);counter-reset:entry;background:repeating-linear-gradient(90deg,#ffffff05 0 1px,transparent 1px 48px),var(--bg)!important}
 body.ownlist,#list-container *:not(i):not([class*="fa-"]){font-family:var(--px)!important}
 html{zoom:var(--z,1)}
-@media(min-width:1800px){:root{--z:1.5}}
-@media(min-width:2400px){:root{--z:2}}
+@media (min-width:1800px) and (min-height:850px){:root{--z:1.5}}  /* 1080p */
+@media (min-width:2400px) and (min-height:1150px){:root{--z:2}}   /* 1440p */
+@media (min-width:3400px) and (min-height:1700px){:root{--z:3}}   /* 2160p */
+
 body.ownlist::after{content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;background:repeating-linear-gradient(transparent 0 2px,#ffffff0b 2px 3px,#0000002e 3px 4px)}
 body.ownlist::before{content:"";position:fixed;left:0;top:0;width:calc(100vw / var(--z,1));aspect-ratio:16/9;background:var(--img-bg) left top/100% 100% no-repeat;pointer-events:none}
 .cover-block,.header,#footer-block,.footer-block,footer,.malicon, .icon-watch2 {display:none!important}
