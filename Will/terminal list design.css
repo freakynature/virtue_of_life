@@ -4,8 +4,8 @@
 :root{
   --bg:hsl(0, 0%, 8%); --line:hsl(0, 0%, 17%); --dim:hsl(0, 0%, 47%); --text:hsl(0, 0%, 70%); --hi:hsl(0, 0%, 90%); --speed:.2s; --on:hsl(100, 46%, 39%);
   --all:hsl(217, 12%, 79%); --cur:hsl(124, 55%, 60%); --done:hsl(217, 100%, 68%); --hold:hsl(43, 85%, 62%); --drop:hsl(3, 100%, 70%); --plan:hsl(255, 92%, 76%); --dot:hsl(185, 100%, 68%);
-  --x:max(128px, calc(50vw - 380px));   /* left edge of dashboard */
-  --side:calc(var(--x) - 120px);        /* left edge of side menu */
+  --x:max(128px, calc(50vw - 380px)); /* left edge of dashboard */
+  --side:calc(var(--x) - 120px); /* left edge of side menu */
 }
 
 a,
@@ -13,9 +13,23 @@ a:link,
 a:visited,
 a:hover,
 a:active {
-  text-decoration: none !important;}
+  text-decoration: none !important;
+}
 
-/* ---------- base ---------- */
+[data-query*="status\":7"] {
+  --c: var(--all);}
+[data-query*="status\":1"] {
+  --c: var(--cur);}
+[data-query*="status\":2"] {
+  --c: var(--done);}
+[data-query*="status\":3"] {
+  --c: var(--hold);}
+[data-query*="status\":4"] {
+  --c: var(--drop);}
+[data-query*="status\":6"] {
+  --c: var(--plan);}
+
+/* base */
 html,body{background:var(--bg)!important;color:var(--text);}
 body, body a, body input{font-family:"Geist Mono",ui-monospace,Consolas,monospace!important;}
 body{font-size:12px;min-width:1010px;}
@@ -31,7 +45,7 @@ body::before,body::after{content:"";position:fixed;left:0;right:0;background:var
 body::before{top:0;height:132px;}
 body::after{bottom:0;height:216px;}
 
-/* ---------- panel frames with title on the border ---------- */
+/* panel frames with title on the border */
 .list-container::before,.list-container::after,
 .list-block::before,.list-unit::before,.list-unit::after{
   position:fixed;display:block;box-sizing:border-box;pointer-events:none;z-index:6;
@@ -41,7 +55,7 @@ body::after{bottom:0;height:216px;}
     linear-gradient(var(--line),var(--line)) left top/9px 1px no-repeat,
     linear-gradient(var(--line),var(--line)) right top/calc(100% - var(--gap)) 1px no-repeat;
 }
-/* clock-box position: MAL home */
+/* MAL home */
 .list-container::before{content:"home";--gap:48px;left:var(--x);top:20px;width:440px;height:84px;}
 /* stats */
 .list-container::after{content:"stats";--gap:56px;left:calc(var(--x) + 456px);top:20px;width:424px;height:84px;}
@@ -52,7 +66,7 @@ body::after{bottom:0;height:216px;}
 /* details */
 .list-block::before{content:"details";--gap:70px;left:var(--x);bottom:16px;width:880px;height:172px;}
 
-/* ASCII logo + home link: real text, no image, so visitors get it too */
+/* ASCII logo + home link */
 .header .header-title{
   visibility:visible!important;position:fixed!important;z-index:8;left:calc(var(--x) + 19px);top:35px!important;
   display:block!important;width:auto!important;height:55px!important;margin:0!important;padding:0!important;
@@ -76,7 +90,7 @@ body:is(.manga,[data-work="manga"]) .header .header-title::before{content:" ____
   color:var(--text)!important;font-size:11px;line-height:18px;text-align:left;
 }
 
-/* ---------- left side: status menu (below the picture) ---------- */
+/* left side: status menu (below the picture) */
 .status-menu-container,.status-menu-container.fixed{
   position:fixed!important;z-index:8;left:var(--side)!important;top:136px!important;
   width:104px!important;height:auto!important;margin:0!important;padding:0!important;
@@ -119,7 +133,7 @@ body:is(.manga,[data-work="manga"]) .header .header-title::before{content:" ____
 .status-menu .search-container #search-button,.status-menu .search-container #search-button *{font-size:11px!important;line-height:11px!important;}
 .status-menu .search-container #search-button svg{width:11px!important;height:11px!important;}
 
-/* ---------- left side: picture on top, icon-only user menu ---------- */
+/* left side: picture on top, icon-only user menu */
 .list-menu-float{
   position:fixed!important;z-index:20;left:var(--side)!important;top:286px!important;bottom:auto!important;
   display:grid!important;grid-template-columns:repeat(3,32px);gap:4px;width:104px!important;height:auto!important;
@@ -138,6 +152,7 @@ body:is(.manga,[data-work="manga"]) .header .header-title::before{content:" ____
 }
 .list-menu-float .icon-menu.profile .text{display:none!important;}
 .list-menu-float .icon-menu svg.icon{position:static!important;width:14px!important;height:14px!important;margin:0!important;fill:var(--text)!important;}
+
 /* names appear as a tooltip; the gear shows both settings links */
 .list-menu-float .icon-menu .text{
   display:none!important;position:absolute!important;left:100%;top:4px;z-index:30;box-sizing:border-box;
@@ -147,7 +162,7 @@ body:is(.manga,[data-work="manga"]) .header .header-title::before{content:" ____
 .list-menu-float .icon-menu:hover .text{display:block!important;}
 .list-menu-float .icon-menu .text a{position:static!important;display:block!important;opacity:1!important;width:auto!important;height:auto!important;line-height:20px!important;background:none!important;border:0!important;}
 
-/* ---------- list box ---------- */
+/* list box */
 .list-container{
   position:static!important;box-sizing:content-box;
   width:612px!important;min-width:0!important;margin:0 0 0 calc(var(--x) + 252px)!important;
@@ -155,7 +170,7 @@ body:is(.manga,[data-work="manga"]) .header .header-title::before{content:" ____
 }
 .list-block,.list-unit{width:612px!important;min-height:0!important;margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;}
 
-/* category name, like "13 tasks" */
+/* category name */
 .list-unit .list-status-title{
   position:fixed!important;z-index:8;top:134px;left:calc(var(--x) + 252px);
   display:flex;justify-content:flex-end;width:612px!important;height:20px!important;
@@ -167,7 +182,7 @@ body:is(.manga,[data-work="manga"]) .header .header-title::before{content:" ____
 
 .list-status-title .stats a:first-child{display:none!important;}
 
-/* ---------- rows ---------- */
+/* rows */
 .list-table{display:block;width:612px!important;border:0!important;background:none!important;}
 .list-table .list-item{display:block;width:100%;background:none!important;}
 .list-table .list-item .list-table-data{position:relative;display:flex;align-items:center;height:26px;background:none;}
@@ -228,7 +243,7 @@ body:is(.manga,[data-work="manga"]) .header .header-title::before{content:" ____
 .list-table .list-table-data:has(> .chapter) > .title > a:first-of-type{flex-basis:262px;width:262px;}
 .data:is(.chapter,.volume) div,.data.progress div{display:block;background:none!important;width:auto!important;height:auto!important;}
 
-/* ---------- cover in the cover box ---------- */
+/* cover in the cover box */
 .list-table .list-table-data .data.image{display:block;width:0!important;height:0;}
 .data.image a,.data.image a:hover{position:static!important;transform:none!important;overflow:visible!important;}
 .data.image .image{
@@ -238,9 +253,7 @@ body:is(.manga,[data-work="manga"]) .header .header-title::before{content:" ____
 }
 .list-item:hover .data.image .image{opacity:1;}
 
-/* ---------- details box: cells flow into 4 columns, skipping anything missing ----------
-   Each cell is fixed to the screen, so a real grid-template can't place it.
-   Instead the row records which details exist, and each cell counts the ones before it. */
+/* details box */
 .list-table .list-table-data{--t:0;--se:0;--st:0;--mz:0;--ms:0;--de:0;--ge:0;--ra:0;--ai:0;}
 .list-table .list-table-data:has(> .type){--t:1;}
 .list-table .list-table-data:has(> .season a){--se:1;}
@@ -341,7 +354,7 @@ body:is(.manga,[data-work="manga"]) .list-table .list-table-data .data.airing-st
 .list-table .list-table-data:has(> .data.status.dropped){--dot:var(--drop);}
 .list-table .list-table-data:has(> .data.status.plantowatch),.list-table .list-table-data:has(> .data.status.plantoread){--dot:var(--plan);}
 
-/* sort button: MAL's column header row, turned into a hover dropdown that expands */
+/* sort button */
 .list-table .list-table-header{
   position:fixed!important;z-index:22;left:var(--side);top:418px;box-sizing:border-box;
   display:grid;grid-template-columns:1fr 1fr;align-content:start;width:104px;height:auto;max-height:32px;overflow:hidden;
@@ -350,7 +363,7 @@ body:is(.manga,[data-work="manga"]) .list-table .list-table-data .data.airing-st
 .list-table .list-table-header::before{content:"sort \25BE";display:block;grid-column:1/-1;line-height:30px;text-align:center;color:var(--text);cursor:pointer;}
 .list-table .list-table-header .header-title{display:none!important;}
 .list-table .list-table-header .header-title:has(a.sort){display:block!important;width:auto!important;height:auto!important;min-width:0;margin:0!important;padding:0!important;border:0!important;background:none!important;text-align:left!important;}
-.list-table .list-table-header:hover{width:208px;max-height:min(320px, calc(100vh - 426px));overflow-y:auto;border-color:var(--line);}
+.list-table .list-table-header:hover{width:208px;max-height:min(320px, calc(100vh - 426px));overflow-y:auto;border-color:var(--dim);}
 .list-table .list-table-header .header-title a.sort{display:block;font-weight:400;padding:0 8px;font-size:10px;line-height:22px;white-space:nowrap;overflow:hidden;color:var(--text)!important;}
 .list-table .list-table-header .header-title a.sort:hover{background:var(--line);color:var(--hi)!important;}
 /* settings links may cover the sort button while open */
@@ -363,7 +376,7 @@ body a,.list-table .list-table-header::before,.status-menu .status-button,.statu
 .header .header-title{transition:filter var(--speed)!important;}
 .list-table .list-table-header{transition:max-height var(--speed) ease,width var(--speed) ease,border-color var(--speed)!important;}
 
-/* ---------- filter popup ---------- */
+/* filter popup */
 #advanced-options,#fancybox-overlay{
   --rail:var(--cur);--panel:hsl(0, 0%, 10%);--panel-2:hsl(0, 0%, 13%);--muted:var(--dim);--darkgrey:hsl(0, 0%, 4%);
   --px:"Geist Mono",ui-monospace,Consolas,monospace;
