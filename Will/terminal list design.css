@@ -4,9 +4,18 @@
 :root{
   --bg:hsl(0, 0%, 8%); --line:hsl(0, 0%, 17%); --dim:hsl(0, 0%, 47%); --text:hsl(0, 0%, 70%); --hi:hsl(0, 0%, 90%); --speed:.2s; --on:hsl(100, 46%, 39%);
   --all:hsl(217, 12%, 79%); --cur:hsl(124, 55%, 60%); --done:hsl(217, 100%, 68%); --hold:hsl(43, 85%, 62%); --drop:hsl(3, 100%, 70%); --plan:hsl(255, 92%, 76%); --dot:hsl(185, 100%, 68%);
-  --x:max(128px, calc(50vw - 380px)); /* left edge of dashboard */
+  --max-h:720px; /* tallest the layout gets; change this to resize the list */
+  --z:1; /* screen scale, raised below */
+  --vw:calc(100vw / var(--z)); --vh:calc(100vh / var(--z)); /* screen size before scaling */
+  --extra:max(0px, calc(var(--vh) - var(--max-h))); /* unused space below it */
+  --x:max(128px, calc(var(--vw) / 2 - 380px)); /* left edge of dashboard */
   --side:calc(var(--x) - 120px); /* left edge of side menu */
 }
+
+/* match the 720p layout on larger screens */
+@media (min-width:1800px) and (min-height:850px){ :root{--z:1.5;zoom:1.5;} } /* 1080p */
+@media (min-width:2400px) and (min-height:1150px){ :root{--z:2;zoom:2;} } /* 1440p */
+@media (min-width:3400px) and (min-height:1700px){ :root{--z:3;zoom:3;} } /* 2160p */
 
 a,
 a:link,
@@ -31,7 +40,7 @@ a:active {
 
 /* base */
 html,body{background:var(--bg)!important;color:var(--text);}
-body, body a, body input{font-family:"Geist Mono",ui-monospace,Consolas,monospace!important;}
+body, body a, body input{font-family:"Geist Mono",ui-monospace,Consolas,monospace!important;font-weight: 400;}
 body{font-size:12px;min-width:1010px;}
 body a{color:var(--text);text-decoration:none;}
 body a:hover{color:var(--hi);text-decoration:none;}
@@ -43,7 +52,7 @@ body a:hover{color:var(--hi);text-decoration:none;}
 /* masks: rows disappear above and below the list box */
 body::before,body::after{content:"";position:fixed;left:0;right:0;background:var(--bg);z-index:5;}
 body::before{top:0;height:132px;}
-body::after{bottom:0;height:216px;}
+body::after{bottom:0;height:calc(216px + var(--extra));}
 
 /* panel frames with title on the border */
 .list-container::before,.list-container::after,
@@ -60,11 +69,11 @@ body::after{bottom:0;height:216px;}
 /* stats */
 .list-container::after{content:"stats";--gap:56px;left:calc(var(--x) + 456px);top:20px;width:424px;height:84px;}
 /* cover */
-.list-unit::before{content:"cover";--gap:56px;left:var(--x);top:120px;bottom:204px;width:220px;height:auto;}
+.list-unit::before{content:"cover";--gap:56px;left:var(--x);top:120px;bottom:calc(204px + var(--extra));width:220px;height:auto;}
 /* list */
-.list-unit::after{content:"list";--gap:48px;left:calc(var(--x) + 236px);top:120px;bottom:204px;width:644px;height:auto;}
+.list-unit::after{content:"list";--gap:48px;left:calc(var(--x) + 236px);top:120px;bottom:calc(204px + var(--extra));width:644px;height:auto;}
 /* details */
-.list-block::before{content:"details";--gap:70px;left:var(--x);bottom:16px;width:880px;height:172px;}
+.list-block::before{content:"details";--gap:70px;left:var(--x);bottom:calc(16px + var(--extra));width:880px;height:172px;}
 
 /* ASCII logo + home link */
 .header .header-title{
@@ -166,7 +175,7 @@ body:is(.manga,[data-work="manga"]) .header .header-title::before{content:" ____
 .list-container{
   position:static!important;box-sizing:content-box;
   width:612px!important;min-width:0!important;margin:0 0 0 calc(var(--x) + 252px)!important;
-  padding:132px 0 216px!important;background:none!important;border:0!important;box-shadow:none!important;
+  padding:132px 0 calc(216px + var(--extra))!important;background:none!important;border:0!important;box-shadow:none!important;
 }
 .list-block,.list-unit{width:612px!important;min-height:0!important;margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;}
 
@@ -248,7 +257,7 @@ body:is(.manga,[data-work="manga"]) .header .header-title::before{content:" ____
 .data.image a,.data.image a:hover{position:static!important;transform:none!important;overflow:visible!important;}
 .data.image .image{
   position:fixed!important;z-index:9;left:calc(var(--x) + 14px);top:140px;
-  width:192px!important;height:calc(100vh - 364px)!important;
+  width:192px!important;height:calc(var(--vh) - 364px - var(--extra))!important;
   object-fit:contain;object-position:center;border:0!important;opacity:0;pointer-events:none;transform:none!important;
 }
 .list-item:hover .data.image .image{opacity:1;}
@@ -268,7 +277,7 @@ body:is(.manga,[data-work="manga"]) .header .header-title::before{content:" ____
   display:block;position:fixed;z-index:9;opacity:0;pointer-events:none;width:200px!important;height:44px;overflow:hidden;
   text-align:left;font-size:11px;line-height:14px;
   left:calc(var(--x) + 19px + mod(var(--i), 4) * 214px)!important;
-  bottom:calc(128px - round(down, calc(var(--i) / 4), 1) * 52px)!important;
+  bottom:calc(128px + var(--extra) - round(down, calc(var(--i) / 4), 1) * 52px)!important;
 }
 .list-table .list-item:hover .list-table-data .data.type,.list-table .list-item:hover .list-table-data .data.season:has(a),.list-table .list-item:hover .list-table-data .data.studio:has(a),.list-table .list-item:hover .list-table-data .data:is(.magazine,.magazines):not(:empty),.list-table .list-item:hover .list-table-data .data.mal_score,.list-table .list-item:hover .list-table-data .data:has(a[href*="demographic="]),.list-table .list-item:hover .list-table-data .data.demographic:has(a),.list-table .list-item:hover .list-table-data .data.genre:has(a[href*="genre="]),.list-table .list-item:hover .list-table-data .data.rated:not(:empty),.list-table .list-item:hover .list-table-data .data.airing-started,.list-table .list-item:hover .list-table-data .data.airing-finished{opacity:1;}
 .list-table .list-table-data .data.type{--i:calc(0);}
@@ -299,7 +308,7 @@ body:is(.manga,[data-work="manga"]) .list-table .list-table-data .data.airing-st
 
 /* tags and notes text, shown in the details box */
 .list-table .data.tags > div:not(.edit),.list-table .data.title .notes .text,.list-table .data.title .notes textarea{
-  position:fixed!important;z-index:9;bottom:24px;width:414px!important;height:44px!important;box-sizing:border-box;margin:0!important;
+  position:fixed!important;z-index:9;bottom:calc(24px + var(--extra));width:414px!important;height:44px!important;box-sizing:border-box;margin:0!important;
   overflow:hidden;text-align:left;font-size:11px;line-height:14px;color:var(--text);pointer-events:none;
 }
 .list-table .data.tags > div:not(.edit){left:calc(var(--x) + 19px);}
@@ -313,7 +322,7 @@ body:is(.manga,[data-work="manga"]) .list-table .list-table-data .data.airing-st
 
 /* tag and note editors open in the details box, never on the row */
 .list-table .list-table-data textarea{
-  position:fixed!important;z-index:25;left:calc(var(--x) + 19px)!important;top:auto!important;bottom:24px!important;
+  position:fixed!important;z-index:25;left:calc(var(--x) + 19px)!important;top:auto!important;bottom:calc(24px + var(--extra))!important;
   width:414px!important;height:44px!important;box-sizing:border-box;margin:0!important;opacity:1!important;pointer-events:auto!important;
   background:var(--bg)!important;border:1px solid var(--dim)!important;border-radius:0!important;color:var(--hi)!important;font-size:11px;line-height:14px;resize:none;
 }
@@ -363,7 +372,7 @@ body:is(.manga,[data-work="manga"]) .list-table .list-table-data .data.airing-st
 .list-table .list-table-header::before{content:"sort \25BE";display:block;grid-column:1/-1;line-height:30px;text-align:center;color:var(--text);cursor:pointer;}
 .list-table .list-table-header .header-title{display:none!important;}
 .list-table .list-table-header .header-title:has(a.sort){display:block!important;width:auto!important;height:auto!important;min-width:0;margin:0!important;padding:0!important;border:0!important;background:none!important;text-align:left!important;}
-.list-table .list-table-header:hover{width:208px;max-height:min(320px, calc(100vh - 426px));overflow-y:auto;border-color:var(--dim);}
+.list-table .list-table-header:hover{width:208px;max-height:min(320px, calc(var(--vh) - 426px - var(--extra)));overflow-y:auto;border-color:var(--dim);}
 .list-table .list-table-header .header-title a.sort{display:block;font-weight:400;padding:0 8px;font-size:10px;line-height:22px;white-space:nowrap;overflow:hidden;color:var(--text)!important;}
 .list-table .list-table-header .header-title a.sort:hover{background:var(--line);color:var(--hi)!important;}
 /* settings links may cover the sort button while open */
