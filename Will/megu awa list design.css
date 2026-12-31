@@ -118,7 +118,7 @@ body, html body.ownlist, html body.ownlist[data-work] {
 .list-table .list-table-data .data {
   border: 1px solid var(--line) !important;
   color: var(--text);
-  font-size: 14px;
+  font-size: 14px !important
   font-weight: 600;
 }
 .list-table .list-table-data .data.number,
@@ -501,7 +501,7 @@ html body .list-menu-float .icon-menu.setting .text a.link-style-setting:hover {
 .list-container .list-table .list-item .list-table-data .data a:not(.status-button):hover { color: var(--white) !important; }
 
 /* Anime titles */
-.list-container .list-table .list-item .list-table-data .data.title a.link { color: var(--text) !important; }
+.list-container .list-table .list-item .list-table-data .data.title a.link { color: var(--text) !important;font: 600 13px Rajdhani, sans-serif !important;}
 .list-container .list-table .list-item .list-table-data .data a:not(.status-button),
 .list-container .list-table .list-item .list-table-data .data.title a.link:hover { color: var(--st) !important; }
 
