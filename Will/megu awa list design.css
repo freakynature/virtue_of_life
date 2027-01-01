@@ -501,7 +501,7 @@ html body .list-menu-float .icon-menu.setting .text a.link-style-setting:hover {
 .list-container .list-table .list-item .list-table-data .data a:not(.status-button):hover { color: var(--white) !important; }
 
 /* Anime titles */
-.list-container .list-table .list-item .list-table-data .data.title a.link { color: var(--text) !important;font: 600 13px Rajdhani, sans-serif !important;}
+.list-container .list-table .list-item .list-table-data .data.title a.link { color: var(--text) !important;font: 600 15px Rajdhani, sans-serif !important;}
 .list-container .list-table .list-item .list-table-data .data a:not(.status-button),
 .list-container .list-table .list-item .list-table-data .data.title a.link:hover { color: var(--st) !important; }
 
@@ -533,7 +533,7 @@ html body .status-menu-container .status-menu a.status-button.all_anime:not(.on)
 }
 .status-menu-container .status-menu a.status-button.all_anime:not(.on):hover {
   background: linear-gradient(180deg, #0e2231 0%, #111625 65%, #11131f 100%) !important;
-  color: var(--white) !important;
+  color: var(--muted-2) !important;
 }
 
 /* Status bar: aligned with entries, search on the same row */
