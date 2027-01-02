@@ -153,7 +153,6 @@ body, html body.ownlist, html body.ownlist[data-work] {
 .data.status.dropped ~ .data.title .link { color: var(--red); }
 .data.status.plantowatch ~ .data.title .link { color: var(--purple); }
 .list-table .data.title .link:hover { color: var(--white) !important; }
-.list-table .data.title .add-edit-more a,
 .list-table .data.title .content-status { color: var(--muted); }
 .list-table .data .icon-add-episode { color: var(--cyan) !important; }
 .list-table .more-info,
@@ -178,10 +177,7 @@ body, html body.ownlist, html body.ownlist[data-work] {
   --cols: 3; /* column amount */
   --panel-left: 60px;
   --panel-w: 211px;
-  --panel-top: 62px;
   --cover-h: 300px;
-  --info-top: calc(var(--panel-top) + var(--cover-h) + 12px);
-  --line-h: 21px;
 }
 .list-container { width: auto !important; }
 .list-block {
@@ -215,14 +211,21 @@ body, html body.ownlist, html body.ownlist[data-work] {
   text-align: left;
 }
 .list-table .data.title .add-edit-more { display: none; }
-.list-table .list-item:hover .data.title .add-edit-more { display: block; font-size: 11px; }
+/* Edit shows as a pencil; "More" and the dash are hidden */
+.list-table .list-item:hover .data.title .add-edit-more { display: block; font-size: 0; }
+.list-table .data.title .add-edit-more .more { display: none !important; }
+.list-table .data.title .add-edit-more .edit a { font-size: 0 !important; }
+.list-table .data.title .add-edit-more .edit a::after { content: "\270E"; font: 12px/1.5 FontAwesome, fontawesome; }
+.list-table .data.title .add-edit-more .edit a::after { color: var(--muted); }
+.list-table .data.title .add-edit-more .edit a:hover::after { color: var(--rail); }
 
 /* anime Cover */
 .list-table .list-table-data .data.image {
   display: block !important;
   position: fixed;
   left: var(--panel-left);
-  top: 60px;
+  top: 70px;
+  clip-path: polygon(14px 0, 100% 0, 100% 100%, 0 100%, 0 14px);
   width: var(--panel-w) !important;
   height: var(--cover-h);
   padding: 0 !important;
@@ -241,52 +244,106 @@ body, html body.ownlist, html body.ownlist[data-work] {
 }
 .list-table .list-item:hover .data.image { visibility: visible; }
 
-/* Info lines under the cover */
-.list-table .list-item:hover .list-table-data .data:is(.type,.airing-started,.airing-finished,.genre,.genres,.demographic,.demographics,.studio,.season,.rated,.magazine,.volume) {
-  display: block !important;
-  position: fixed;
-  left: var(--panel-left);
-  top: calc(var(--info-top) + var(--n) * var(--line-h));
-  width: var(--panel-w) !important;
-  height: var(--line-h);
-  line-height: var(--line-h);
-  padding: 0 !important;
-  border: 0 !important;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  text-align: left;
-  font: 500 12px "JetBrains Mono", monospace;
-  pointer-events: none;
-  z-index: 50;
-}
 .list-table .data:is(.type,.airing-started,.airing-finished,.genre,.genres,.demographic,.demographics,.studio,.season,.rated,.magazine,.volume) :is(div,span,a) {
   display: inline; width: auto; margin: 0; padding: 0; font: inherit;
 }
 .list-table .data.progress .icon-add-episode { display: none !important; }
 .list-table .data::before { color: var(--muted); font-weight: 700; }
 
-.data.genre, .data.genres { --n: 0; }
-.data.demographic, .data.demographics { --n: 1; }
-.data.season { --n: 2; }
-.data.studio { --n: 3; }
-.data.rated { --n: 4; }
-.data.airing-started { --n: 5; }
-.data.airing-finished { --n: 6; }
-.data.type { --n: 7; }
+/* Hover panel: framed card under and around the cover */
+@media (min-width: 901px) {
+  /* frame: ::before is the outline, ::after the fill */
+  html body .list-table .list-item:hover .list-table-data::before,
+  html body .list-table .list-item:hover .list-table-data::after {
+    content: "";
+    position: fixed;
+    pointer-events: none;
+    --fx: max(60px, calc(100% - 1261px));
+  }
+  html body .list-table .list-item:hover .list-table-data::before {
+    left: var(--fx);
+    top: 60px;
+    width: 231px;
+    height: calc(538px - var(--shift, 0px));
+    background: var(--line);
+    clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
+    z-index: 48;
+  }
+  html body .list-table .list-item:hover .list-table-data::after {
+    left: calc(var(--fx) + 1px);
+    top: 61px;
+    width: 229px;
+    height: calc(536px - var(--shift, 0px));
+    background: var(--panel);
+    clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px);
+    z-index: 49;
+  }
 
-.data.genre::before, .data.genres::before { content: "Genres: "; }
-.data.demographic::before, .data.demographics::before { content: "Target: "; }
-.data.season::before { content: "Season: "; }
-.data.studio::before { content: "Studio: "; }
-.data.rated::before { content: "Rated: "; }
-.data.airing-started::before { content: "Aired: "; }
-.data.airing-finished::before { content: "Finished: "; }
-.data.type::before { content: "Type: "; }
+  /* fields: --x / --y place each one below the cover */
+  html body .list-table .list-item:hover .list-table-data .data:is(.type,.airing-started,.airing-finished,.genre,.genres,.demographic,.demographics,.studio,.season,.rated,.magazine,.volume) {
+    display: block !important;
+    position: fixed;
+    left: var(--panel-left);
+    top: calc(380px + var(--y, 0px));
+    padding: 0 !important;
+    border: 0 !important;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    text-align: left;
+    font: 500 12px "JetBrains Mono", monospace;
+    pointer-events: none;
+    z-index: 50;
+    margin: 0 0 0 var(--x, 0px) !important;
+    width: var(--w, 101px) !important;
+    height: var(--h, 32px);
+    line-height: 16px;
+  }
+  html body .list-table .data:is(.type,.airing-started,.airing-finished,.genre,.genres,.demographic,.demographics,.studio,.season,.rated,.magazine,.volume)::before {
+    display: block;
+    font-size: 11px;
+  }
 
-/* MAL can output demographics as a second "genre" cell */
-.data.genre ~ .data.genre { --n: 1; }
-.data.genre ~ .data.genre::before { content: "Target: "; }
+  .data.genre, .data.genres { --y: 0px; --w: 211px; --h: 48px; }
+  html body .list-table .list-item:hover .list-table-data .data:is(.genre,.genres) { white-space: normal; }
+  html body .list-table .data.genre::before, html body .list-table .data.genres::before { content: "Genres"; }
+
+  html body .list-table .data:is(.demographic,.demographics),
+  html body .list-table .data.genre ~ .data.genre { --y: calc(56px - var(--g, 0px)); --w: 211px; --h: 32px; }
+  html body .list-table .list-item:hover .list-table-data .data.genre ~ .data.genre { white-space: nowrap; }
+  html body .list-table .data:is(.demographic,.demographics)::before,
+  html body .list-table .data.genre ~ .data.genre::before { content: "Target"; }
+
+  .data.season   { --y: calc(96px - var(--shift, 0px)); }
+  .data.studio   { --y: calc(96px - var(--shift, 0px)); --x: 110px; }
+  .data.type     { --y: calc(136px - var(--shift, 0px)); }
+  .data.rated    { --y: calc(136px - var(--shift, 0px)); --x: 110px; }
+  .data.airing-started  { --y: calc(176px - var(--shift, 0px)); }
+  .data.airing-finished { --y: calc(176px - var(--shift, 0px)); --x: 110px; }
+
+  html body .list-table .data.season::before { content: "Season"; }
+  html body .list-table .data.studio::before { content: "Studio"; }
+  html body .list-table .data.type::before { content: "Type"; }
+  html body .list-table .data.rated::before { content: "Rated"; }
+  html body .list-table .data.airing-started::before { content: "Aired"; }
+  html body .list-table .data.airing-finished::before { content: "Finished"; }
+
+  /* manga */
+  body.manga .data.magazine { --y: calc(96px - var(--shift, 0px)); }
+  body.manga .data.volume   { --y: calc(96px - var(--shift, 0px)); --x: 110px; }
+  body.manga .data.airing-started  { --y: calc(136px - var(--shift, 0px)); }
+  body.manga .data.airing-finished { --y: calc(136px - var(--shift, 0px)); --x: 110px; }
+  body.manga .data.type     { --y: calc(176px - var(--shift, 0px)); }
+
+  /* no demographic: hide Target and move the rest up */
+  html body .list-table .list-item:hover .list-table-data .data:is(.demographic,.demographics):not(:has(a)),
+  html body .list-table .list-item:hover .list-table-data .data.genre ~ .data.genre:not(:has(a)) { display: none !important; }
+  .list-table-data { --shift: calc(var(--t, 0px) + var(--g, 0px)); }
+  .list-table-data:not(:has(.data:is(.demographic,.demographics) a, .data.genre ~ .data.genre a)) { --t: 40px; }
+
+  /* 1-2 genres fit on one line: close the empty second line */
+  .list-table-data:not(:has(.data:is(.genre,.genres) :nth-child(3) > a, .data:is(.genre,.genres) a:nth-of-type(3))) { --g: 16px; }
+}
 
 /* Narrow screens: no side panel */
 @media (max-width: 900px) {
@@ -590,10 +647,13 @@ html body .status-menu-container .search-container #search-button {
 }
 html body .status-menu-container .search-container #search-box { position: static !important; margin: 0; }
 html body .status-menu-container .search-container #search-box input {
-  height: 36px;
-  box-sizing: border-box;
+  height: 24px !important;
+  box-sizing: border-box !important;
   margin: 0;
-  padding: 0 10px;
+  padding: 0 10px !important;
+  font-size: 12px !important;
+  line-height: 24px !important;
+  vertical-align: top;
   outline: none !important;
   border: none !important;
 }
@@ -874,10 +934,13 @@ html body .list-container .list-block::after { border: 0 !important; box-shadow:
 /* Notes */
 .notes .edit { display: none; }
 .notes .text:empty:after {
-  content: "\f044";
+  content: "\f15c";
   font: 11px fontawesome;
   color: var(--muted);
   cursor: pointer;
+}
+.notes .text:empty:hover:after {
+color: var(--rail); 
 }
 .notes .text:not(:empty) { color: var(--muted) !important; font-style: italic; }
 .list-table .list-item .notes .text:empty::after { opacity: 0; }
@@ -1060,17 +1123,9 @@ html body .list-container .list-table .list-table-header .header-title a:hover::
 
 /* ===== MANGA LIST ===== */
 /* Info lines: manga order, no gaps */
-body.manga .data.genre, body.manga .data.genres { --n: 0; }
-body.manga .data.demographic, body.manga .data.demographics,
-body.manga .data.genre ~ .data.genre { --n: 1; }
-body.manga .data.magazine { --n: 2; }
-body.manga .data.volume { --n: 3; }
-body.manga .data.airing-started { --n: 4; }
-body.manga .data.airing-finished { --n: 5; }
-body.manga .data.type { --n: 6; }
-body.manga .data.magazine::before { content: "Magazine: "; }
-body.manga .data.volume::before { content: "Volumes: "; }
-body.manga .data.airing-started::before { content: "Published: "; }
+body.manga .data.magazine::before { content: "Magazine"; }
+body.manga .data.volume::before { content: "Volumes"; }
+body.manga .data.airing-started::before { content: "Published"; }
 
 /* Chapters, left of Score */
 .list-table .list-item .list-table-data .data.chapter {
@@ -1096,93 +1151,3 @@ body:has(.status-button.plantoread.on) { --rail: var(--purple); }
 .list-table-data:has(.data.status.plantoread) { --st: var(--purple); }
 .data.status.reading ~ .data.title { --st: var(--cyan); }
 .data.status.plantoread ~ .data.title { --st: var(--purple); }
-
-/* ===== Hover panel: framed HUD card ===== */
-@media (min-width: 901px) {
-  /* frame: ::before is the outline, ::after the fill */
-  html body .list-table .list-item:hover .list-table-data::before,
-  html body .list-table .list-item:hover .list-table-data::after {
-    content: "";
-    position: fixed;
-    pointer-events: none;
-    --fx: max(60px, calc(100% - 1261px));
-  }
-  html body .list-table .list-item:hover .list-table-data::before {
-    left: var(--fx);
-    top: 50px;
-    width: 231px;
-    height: calc(538px - var(--shift, 0px));
-    background: linear-gradient(var(--st, var(--cyan)) 2px, var(--line) 2px);
-    clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
-    z-index: 48;
-  }
-  html body .list-table .list-item:hover .list-table-data::after {
-    left: calc(var(--fx) + 1px);
-    top: 52px;
-    width: 229px;
-    height: calc(535px - var(--shift, 0px));
-    background: var(--panel);
-    clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px);
-    z-index: 49;
-  }
-
-  /* cover */
-  html body .list-table .list-item .list-table-data .data.image {
-    clip-path: polygon(14px 0, 100% 0, 100% 100%, 0 100%, 0 14px);
-  }
-
-  /* fields: --x / --y place each one below the cover */
-  html body .list-table .list-item:hover .list-table-data .data:is(.type,.airing-started,.airing-finished,.genre,.genres,.demographic,.demographics,.studio,.season,.rated,.magazine,.volume) {
-    top: calc(370px + var(--y, 0px));
-    margin: 0 0 0 var(--x, 0px) !important;
-    width: var(--w, 101px) !important;
-    height: var(--h, 32px);
-    line-height: 16px;
-  }
-  html body .list-table .data:is(.type,.airing-started,.airing-finished,.genre,.genres,.demographic,.demographics,.studio,.season,.rated,.magazine,.volume)::before {
-    display: block;
-    font-size: 11px;
-  }
-
-  .data.genre, .data.genres { --y: 0px; --w: 211px; --h: 48px; }
-  html body .list-table .list-item:hover .list-table-data .data:is(.genre,.genres) { white-space: normal; }
-  html body .list-table .data.genre::before, html body .list-table .data.genres::before { content: "Genres"; }
-
-  html body .list-table .data:is(.demographic,.demographics),
-  html body .list-table .data.genre ~ .data.genre { --y: 56px; --w: 211px; --h: 32px; }
-  html body .list-table .list-item:hover .list-table-data .data.genre ~ .data.genre { white-space: nowrap; }
-  html body .list-table .data:is(.demographic,.demographics)::before,
-  html body .list-table .data.genre ~ .data.genre::before { content: "Target"; }
-
-  .data.season   { --y: calc(96px - var(--shift, 0px)); }
-  .data.studio   { --y: calc(96px - var(--shift, 0px)); --x: 110px; }
-  .data.type     { --y: calc(136px - var(--shift, 0px)); }
-  .data.rated    { --y: calc(136px - var(--shift, 0px)); --x: 110px; }
-  .data.airing-started  { --y: calc(176px - var(--shift, 0px)); }
-  .data.airing-finished { --y: calc(176px - var(--shift, 0px)); --x: 110px; }
-
-  html body .list-table .data.season::before { content: "Season"; }
-  html body .list-table .data.studio::before { content: "Studio"; }
-  html body .list-table .data.type::before { content: "Type"; }
-  html body .list-table .data.rated::before { content: "Rated"; }
-  html body .list-table .data.airing-started::before { content: "Aired"; }
-  html body .list-table .data.airing-finished::before { content: "Finished"; }
-
-  /* manga */
-  body.manga .data.magazine { --y: calc(96px - var(--shift, 0px)); }
-  body.manga .data.volume   { --y: calc(96px - var(--shift, 0px)); --x: 110px; }
-  body.manga .data.airing-started  { --y: calc(136px - var(--shift, 0px)); }
-  body.manga .data.airing-finished { --y: calc(136px - var(--shift, 0px)); --x: 110px; }
-  body.manga .data.type     { --y: calc(176px - var(--shift, 0px)); }
-
-  /* no demographic: hide Target and move the rest up */
-  html body .list-table .list-item:hover .list-table-data .data:is(.demographic,.demographics):not(:has(a)),
-  html body .list-table .list-item:hover .list-table-data .data.genre ~ .data.genre:not(:has(a)) { display: none !important; }
-  .list-table-data { --shift: calc(var(--t, 0px) + var(--g, 0px)); }
-  .list-table-data:not(:has(.data:is(.demographic,.demographics) a, .data.genre ~ .data.genre a)) { --t: 40px; }
-
-  /* 1-2 genres fit on one line: close the empty second line */
-  .list-table-data:not(:has(.data:is(.genre,.genres) :nth-child(3) > a, .data:is(.genre,.genres) a:nth-of-type(3))) { --g: 16px; }
-  html body .list-table .data:is(.demographic,.demographics),
-  html body .list-table .data.genre ~ .data.genre { --y: calc(56px - var(--g, 0px)); }
-}
